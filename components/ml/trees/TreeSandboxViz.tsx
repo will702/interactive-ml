@@ -2,12 +2,12 @@
 /**
  * TreeSandboxViz
  * Live decision boundary render for the TreeSandbox at the bottom of the page.
- * Accepts maxDepth, minSamples, criterion props and renders a live boundary
+ * Accepts maxDepth, minSamples props and renders a live boundary
  * using InteractiveScatter as display canvas.
  */
 import { useMemo, useState, useCallback, useRef, useEffect } from 'react'
 import { gaussianBlobs } from '@/lib/data/synthetic'
-import { buildTree, predict, giniImpurity } from '@/lib/algorithms/tree'
+import { buildTree, predict } from '@/lib/algorithms/tree'
 import { classColor } from '@/lib/scales'
 import { InteractiveScatter } from '@/components/ml/primitives/InteractiveScatter'
 import type { Point as ISPoint } from '@/components/ml/primitives/InteractiveScatter'
@@ -45,10 +45,9 @@ const BASE_IS: ISPoint[] = BASE_DATA
 interface Props {
   maxDepth: number
   minSamples: number
-  criterion: 'gini' | 'entropy'
 }
 
-export default function TreeSandboxViz({ maxDepth, minSamples, criterion }: Props) {
+export default function TreeSandboxViz({ maxDepth, minSamples }: Props) {
   const [customPoints, setCustomPoints] = useState<ISPoint[]>(BASE_IS)
   const [activeLabel, setActiveLabel] = useState<0 | 1>(0)
 
@@ -76,11 +75,9 @@ export default function TreeSandboxViz({ maxDepth, minSamples, criterion }: Prop
   const labels = useMemo(() => trainedPoints.map(p => p.label), [trainedPoints])
 
   const tree = useMemo(() => {
-    if (xs.length < minSamples + 1) return null
-    // minSamples affects buildTree via the labels.length < minSamples check
-    // We pass it as min leaves check
+    if (xs.length < 2) return null
     return buildTree(xs, labels, maxDepth)
-  }, [xs, labels, maxDepth, minSamples, criterion])
+  }, [xs, labels, maxDepth])
 
   const accuracy = useMemo(() => {
     if (!tree || xs.length === 0) return null
@@ -174,7 +171,6 @@ export default function TreeSandboxViz({ maxDepth, minSamples, criterion }: Prop
 
       {/* Live stats */}
       <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', lineHeight: 2, paddingTop: '2.5rem' }}>
-        <div>criterion: <strong style={{ color: 'var(--ink)' }}>{criterion}</strong></div>
         <div>max_depth: <strong style={{ color: 'var(--ink)' }}>{maxDepth}</strong></div>
         <div>min_samples: <strong style={{ color: 'var(--ink)' }}>{minSamples}</strong></div>
         {tree && (

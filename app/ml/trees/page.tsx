@@ -9,7 +9,6 @@ import CodeDrawer from '@/components/ml/primitives/CodeDrawer'
 import Figure from '@/components/ml/primitives/Figure'
 import SandboxPanel from '@/components/playground/SandboxPanel'
 import Slider from '@/components/playground/Slider'
-import Select from '@/components/playground/Select'
 
 const DecisionTreeSplit = dynamic(() => import('@/components/ml/trees/DecisionTreeSplit'), { ssr: false })
 const DecisionSurface3D = dynamic(() => import('@/components/r3f/DecisionSurface3D'), { ssr: false })
@@ -178,7 +177,6 @@ const STACKING_FRAMES = [
 function TreeSandbox() {
   const [maxDepth, setMaxDepth] = useState(3)
   const [minSamples, setMinSamples] = useState(4)
-  const [criterion, setCriterion] = useState<'gini' | 'entropy'>('gini')
 
   return (
     <SandboxPanel
@@ -187,16 +185,10 @@ function TreeSandbox() {
         <>
           <Slider label="Max Depth" min={1} max={10} step={1} value={maxDepth} onChange={setMaxDepth} />
           <Slider label="Min Samples Split" min={2} max={20} step={1} value={minSamples} onChange={setMinSamples} />
-          <Select
-            label="Criterion"
-            options={[{ value: 'gini', label: 'Gini Impurity' }, { value: 'entropy', label: 'Entropy' }]}
-            value={criterion}
-            onChange={v => setCriterion(v as 'gini' | 'entropy')}
-          />
         </>
       }
       viz={
-        <TreeSandboxViz maxDepth={maxDepth} minSamples={minSamples} criterion={criterion} />
+        <TreeSandboxViz maxDepth={maxDepth} minSamples={minSamples} />
       }
     />
   )
@@ -379,6 +371,14 @@ export default function TreesPage() {
         <Playground label="Explore Random Forest">
           {(reset) => <RandomForest key={reset} />}
         </Playground>
+
+        <div style={{ marginTop: '2rem' }}>
+          <NEstimatorsSlider />
+        </div>
+
+        <div style={{ marginTop: '2rem' }}>
+          <TreeVsForestCompare />
+        </div>
 
         <div style={{ marginTop: '2rem' }}>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>

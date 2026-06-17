@@ -18,6 +18,9 @@ const AdaBoost = dynamic(() => import('@/components/ml/trees/AdaBoost'), { ssr: 
 const GradientBoosting = dynamic(() => import('@/components/ml/trees/GradientBoosting'), { ssr: false })
 const RandomForest = dynamic(() => import('@/components/ml/trees/RandomForest'), { ssr: false })
 const Stacking = dynamic(() => import('@/components/ml/trees/Stacking'), { ssr: false })
+const TreeVsForestCompare = dynamic(() => import('@/components/ml/trees/TreeVsForestCompare'), { ssr: false })
+const NEstimatorsSlider = dynamic(() => import('@/components/ml/trees/NEstimatorsSlider'), { ssr: false })
+const TreeSandboxViz = dynamic(() => import('@/components/ml/trees/TreeSandboxViz'), { ssr: false })
 
 const DT_CODE = `from sklearn.tree import DecisionTreeClassifier
 
@@ -193,13 +196,7 @@ function TreeSandbox() {
         </>
       }
       viz={
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', lineHeight: 1.8 }}>
-          <div>criterion: <strong style={{ color: 'var(--ink)' }}>{criterion}</strong></div>
-          <div>max_depth: <strong style={{ color: 'var(--ink)' }}>{maxDepth}</strong></div>
-          <div>min_samples_split: <strong style={{ color: 'var(--ink)' }}>{minSamples}</strong></div>
-          <div style={{ marginTop: '1rem', color: 'var(--ink-soft)' }}>max nodes: ~{Math.pow(2, maxDepth + 1) - 1}</div>
-          <div>max leaves: ~{Math.pow(2, maxDepth)}</div>
-        </div>
+        <TreeSandboxViz maxDepth={maxDepth} minSamples={minSamples} criterion={criterion} />
       }
     />
   )

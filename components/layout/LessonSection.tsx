@@ -10,13 +10,13 @@ export function LessonSection({ title, children }: LessonSectionProps) {
     <section className="mb-24 max-w-4xl">
       {title && (
         <div className="mb-10">
-          <h2 className="text-4xl font-serif font-medium tracking-tight text-slate-900 italic leading-tight [text-wrap:balance]">
+          <h2 className="text-4xl font-serif font-medium tracking-tight text-ink italic leading-tight [text-wrap:balance]">
             {title}
           </h2>
-          <div className="h-px w-full bg-slate-200 mt-8" />
+          <div className="h-px w-full bg-rule mt-8" />
         </div>
       )}
-      <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-lg font-serif selection:bg-indigo-100">
+      <div className="prose prose-slate max-w-none text-ink leading-relaxed text-lg font-serif">
         {children}
       </div>
     </section>

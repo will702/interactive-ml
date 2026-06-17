@@ -95,21 +95,21 @@ export function ConvAnimation() {
   };
 
   const getCellColor = (val: number) => `rgb(${val}, ${val}, ${val})`;
-  const getCellTextColor = (val: number) => val > 128 ? 'text-slate-900' : 'text-white';
+  const getCellTextColor = (val: number) => val > 128 ? 'text-ink' : 'text-paper';
 
   return (
-    <div className="flex flex-col items-center space-y-10 p-10 bg-white dark:bg-slate-900 rounded-[3rem] border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+    <div className="flex flex-col items-center space-y-10 p-10 bg-paper rounded-sm border border-rule shadow-sm relative overflow-hidden">
       <div className="absolute top-0 right-0 p-8 opacity-5">
         <Settings2 size={120} strokeWidth={1} />
       </div>
 
       <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6 z-10">
-        <div className="flex items-center gap-4 bg-slate-50 dark:bg-slate-800 p-2 rounded-2xl border border-slate-200 dark:border-slate-700">
-           <span className="pl-3 text-[10px] font-black uppercase tracking-widest text-slate-400">Selected Kernel</span>
+        <div className="flex items-center gap-4 bg-paper-warm p-2 rounded-sm border border-rule">
+           <span className="pl-3 text-[10px] font-medium uppercase tracking-wider text-ink-soft">Selected Kernel</span>
            <select
              value={kernelName}
              onChange={handleKernelChange}
-             className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm transition-all"
+             className="bg-paper border border-rule rounded-sm px-4 py-2 text-sm font-medium text-ink focus:outline-none shadow-sm transition-all"
            >
              {Object.keys(KERNELS).map(name => (
                <option key={name} value={name}>{name}</option>
@@ -117,13 +117,13 @@ export function ConvAnimation() {
            </select>
         </div>
 
-        <div className="flex items-center space-x-3 bg-slate-50 dark:bg-slate-800 p-2 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div className="flex items-center space-x-3 bg-paper-warm p-2 rounded-sm border border-rule shadow-sm">
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all duration-200 shadow-md
+            className={`flex items-center gap-2 px-6 py-2.5 rounded-sm font-medium uppercase tracking-wider text-[10px] transition-all duration-200 shadow-sm
               ${isPlaying
-                ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
-                : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-indigo-200 dark:shadow-none'}`}
+                ? 'bg-accent-soft text-accent hover:opacity-90'
+                : 'bg-accent text-paper hover:opacity-90'}`}
           >
             {isPlaying ? <Pause size={14} /> : <Play size={14} />}
             {isPlaying ? 'Pause' : 'Play'}
@@ -131,15 +131,15 @@ export function ConvAnimation() {
           <button
             onClick={nextStep}
             disabled={isPlaying}
-            className="flex items-center gap-2 px-6 py-2.5 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 rounded-xl font-black uppercase tracking-widest text-[10px] hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 border border-slate-200 dark:border-slate-700 transition-all shadow-sm"
+            className="flex items-center gap-2 px-6 py-2.5 bg-paper text-ink rounded-sm font-medium uppercase tracking-wider text-[10px] hover:bg-paper-warm disabled:opacity-50 border border-rule transition-all shadow-sm"
           >
             <ChevronRight size={14} />
             Step
           </button>
-          <div className="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1" />
+          <div className="w-px h-8 bg-rule mx-1" />
           <button
             onClick={reset}
-            className="p-2.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-xl transition-all"
+            className="p-2.5 text-ink-soft hover:text-accent hover:bg-accent-soft rounded-sm transition-all"
             title="Reset Animation"
           >
             <RotateCcw size={16} />
@@ -150,8 +150,8 @@ export function ConvAnimation() {
       <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-start justify-center w-full relative">
         {/* Input Matrix */}
         <div className="flex flex-col items-center">
-          <h3 className="mb-4 font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Input Image</h3>
-          <div className="grid grid-cols-6 gap-px bg-slate-200 dark:bg-slate-700 p-1.5 rounded-[2rem] overflow-hidden shadow-inner border border-slate-200 dark:border-slate-800">
+          <h3 className="mb-4 font-medium text-[10px] uppercase tracking-[0.2em] text-ink-soft">Input Image</h3>
+          <div className="grid grid-cols-6 gap-px bg-rule p-1.5 rounded-sm overflow-hidden border border-rule">
             {INITIAL_IMAGE.map((row, y) =>
               row.map((val, x) => {
                 const isUnderKernel =
@@ -162,10 +162,13 @@ export function ConvAnimation() {
                   <div
                     key={`${y}-${x}`}
                     className={`w-12 h-12 flex items-center justify-center text-[10px] font-mono transition-all duration-300
-                      ${isUnderKernel ? 'ring-2 ring-indigo-500 ring-inset z-10 bg-indigo-50/50' : ''}`}
-                    style={{ backgroundColor: getCellColor(val) }}
+                      ${isUnderKernel ? 'ring-2 ring-inset z-10' : ''}`}
+                    style={{
+                      backgroundColor: getCellColor(val),
+                      ...(isUnderKernel ? { outline: '2px solid var(--accent)', outlineOffset: '-2px' } : {}),
+                    }}
                   >
-                    <span className={`${getCellTextColor(val)} ${isUnderKernel ? 'font-black scale-125' : 'opacity-40'}`}>{val}</span>
+                    <span className={`${getCellTextColor(val)} ${isUnderKernel ? 'font-bold scale-125' : 'opacity-40'}`}>{val}</span>
                   </div>
                 );
               })
@@ -175,28 +178,28 @@ export function ConvAnimation() {
 
         {/* Kernel */}
         <div className="flex flex-col items-center justify-center lg:h-[320px]">
-          <h3 className="mb-4 font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Kernel</h3>
+          <h3 className="mb-4 font-medium text-[10px] uppercase tracking-[0.2em] text-ink-soft">Kernel</h3>
           <div
-            className="grid gap-1 bg-slate-100 dark:bg-slate-800 p-3 rounded-[1.5rem] border border-slate-200 dark:border-slate-700 shadow-xl"
+            className="grid gap-1 bg-paper-warm p-3 rounded-sm border border-rule shadow-sm"
             style={{ gridTemplateColumns: `repeat(${kernelSize}, minmax(0, 1fr))` }}
           >
             {kernel.map((row, y) =>
               row.map((val, x) => (
-                <div key={`${y}-${x}`} className="w-10 h-10 flex items-center justify-center text-[10px] font-mono font-black border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">
+                <div key={`${y}-${x}`} className="w-10 h-10 flex items-center justify-center text-[10px] font-mono font-medium border border-rule bg-paper text-ink rounded-sm shadow-sm">
                   {val % 1 === 0 ? val : val.toFixed(2)}
                 </div>
               ))
             )}
           </div>
-          <div className="mt-6 text-slate-300 dark:text-slate-700 animate-bounce">
+          <div className="mt-6 text-ink-soft animate-bounce">
             <ChevronRight size={32} className="rotate-90 lg:rotate-0" />
           </div>
         </div>
 
         {/* Output Matrix */}
         <div className="flex flex-col items-center">
-          <h3 className="mb-4 font-black text-[10px] uppercase tracking-[0.2em] text-slate-400">Feature Map</h3>
-          <div className="grid grid-cols-6 gap-px bg-slate-200 dark:bg-slate-700 p-1.5 rounded-[2rem] overflow-hidden shadow-inner border border-slate-200 dark:border-slate-800">
+          <h3 className="mb-4 font-medium text-[10px] uppercase tracking-[0.2em] text-ink-soft">Feature Map</h3>
+          <div className="grid grid-cols-6 gap-px bg-rule p-1.5 rounded-sm overflow-hidden border border-rule">
             {output.map((row, y) =>
               row.map((val, x) => {
                 const isActive = y === stepY && x === stepX;
@@ -205,11 +208,13 @@ export function ConvAnimation() {
                 return (
                   <div
                     key={`${y}-${x}`}
-                    className={`w-12 h-12 flex items-center justify-center text-[10px] font-mono transition-all duration-300
-                      ${isActive ? 'ring-2 ring-cyan-500 ring-inset z-10 bg-cyan-50/50' : ''}`}
-                    style={{ backgroundColor: isComputed || isActive ? getCellColor(val) : 'transparent' }}
+                    className={`w-12 h-12 flex items-center justify-center text-[10px] font-mono transition-all duration-300`}
+                    style={{
+                      backgroundColor: isComputed || isActive ? getCellColor(val) : 'transparent',
+                      ...(isActive ? { outline: '2px solid var(--accent)', outlineOffset: '-2px' } : {}),
+                    }}
                   >
-                    <span className={isComputed || isActive ? getCellTextColor(val) : 'text-slate-300 dark:text-slate-700 opacity-20'}>
+                    <span className={isComputed || isActive ? getCellTextColor(val) : 'text-ink-soft opacity-20'}>
                       {isComputed || isActive ? Math.round(val) : '·'}
                     </span>
                   </div>
@@ -220,14 +225,15 @@ export function ConvAnimation() {
         </div>
       </div>
 
-      <div className="w-full bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="w-full bg-paper-warm p-6 rounded-sm border border-rule flex flex-col md:flex-row justify-between items-center gap-4">
          <div className="flex items-center gap-3">
-            <div className={`w-3 h-3 rounded-full ${isPlaying ? 'bg-emerald-500 animate-pulse' : 'bg-slate-300 dark:bg-slate-600'}`} />
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+            <div className={`w-3 h-3 rounded-full ${isPlaying ? 'bg-accent animate-pulse' : 'bg-rule'}`}
+                 style={{ background: isPlaying ? 'var(--accent)' : 'var(--rule)' }} />
+            <span className="text-[10px] font-medium uppercase tracking-wider text-ink-soft">
                State: {isPlaying ? 'Sliding Window...' : 'Engine Paused'}
             </span>
          </div>
-         <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+         <div className="text-[10px] font-medium text-ink-soft uppercase tracking-wider">
             Scanning Pixel ({stepX}, {stepY})
          </div>
       </div>

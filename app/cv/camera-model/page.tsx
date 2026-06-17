@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import CVChapter from '@/components/cv/CVChapter';
 import { LessonSection } from '@/components/layout/LessonSection';
 import { IntrinsicDemo } from '@/components/cv/IntrinsicDemo';
 import { ExtrinsicDemo } from '@/components/cv/ExtrinsicDemo';
@@ -7,17 +10,8 @@ import MathExpr from '@/components/ml/primitives/Math';
 
 export default function CameraModelPage() {
   return (
-    <div className="max-w-6xl mx-auto space-y-24 pb-20">
-      <div className="text-center space-y-6 pt-12 max-w-4xl mx-auto">
-        <h1 className="text-6xl font-serif font-medium text-ink tracking-tight leading-tight italic [text-wrap:balance]">
-          Camera Geometry
-        </h1>
-        <p className="text-sm font-sans text-ink-soft uppercase tracking-[0.4em] max-w-lg mx-auto">
-          Projective Mapping from Euclidean Space to the Image Plane
-        </p>
-        <p className="text-[10px] font-sans text-ink-soft uppercase tracking-[0.25em]">Vol. I · Part 03</p>
-        <div className="h-px w-32 bg-rule mx-auto mt-8" />
-      </div>
+    <CVChapter title="Camera Model" subtitle="Vol. I · Part 03 — Intrinsic & Extrinsic Parameters">
+      <div className="space-y-24 pb-20">
 
       <LessonSection title="The Pinhole Paradigm">
         <div className="space-y-8">
@@ -81,6 +75,7 @@ export default function CameraModelPage() {
           In our convention, the Z-axis projects forward into the scene. For an object to remain within the visible frustum, its translation <MathExpr tex="T_z" /> must remain positive relative to the camera origin.
         </Callout>
       </LessonSection>
-    </div>
+      </div>
+    </CVChapter>
   );
 }

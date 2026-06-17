@@ -60,7 +60,7 @@ export function ExtrinsicDemo() {
           <div className="absolute inset-0 z-0 opacity-[0.01] pointer-events-none grayscale"
                style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
           <h4 className="relative z-10 text-[8px] font-sans font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Translation Vector</h4>
-          <div className="relative z-10 flex justify-center p-1.5 bg-paper-warm border border-rule rounded-sm [&_.katex]:text-[0.5rem] [&_.katex-block]:my-0">
+          <div className="relative z-10 flex justify-center p-1.5 bg-paper-warm border border-rule rounded-sm [&_.katex]:text-[0.5rem] [&_.katex-display]:my-0">
             <MathExpr tex={extrinsicLatex} block />
           </div>
           <button

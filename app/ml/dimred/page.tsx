@@ -1,20 +1,20 @@
 'use client'
-import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import Chapter from '@/components/ml/primitives/Chapter'
 import Scrolly from '@/components/scrolly/Scrolly'
 import Playground from '@/components/ml/primitives/Playground'
 import MathBlock from '@/components/ml/primitives/Math'
 import CodeDrawer from '@/components/ml/primitives/CodeDrawer'
-import SandboxPanel from '@/components/playground/SandboxPanel'
-import Slider from '@/components/playground/Slider'
-import Select from '@/components/playground/Select'
 
 const PCA = dynamic(() => import('@/components/ml/dimred/PCA'), { ssr: false })
 const PointCloud3D = dynamic(() => import('@/components/r3f/PointCloud3D'), { ssr: false })
 const LDA = dynamic(() => import('@/components/ml/dimred/LDA'), { ssr: false })
 const TSNE = dynamic(() => import('@/components/ml/dimred/TSNE'), { ssr: false })
 const Comparison = dynamic(() => import('@/components/ml/dimred/Comparison'), { ssr: false })
+const LinkedPCAView = dynamic(() => import('@/components/ml/dimred/LinkedPCAView'), { ssr: false })
+const RunTSNE = dynamic(() => import('@/components/ml/dimred/RunTSNE'), { ssr: false })
+const DimRedCompare = dynamic(() => import('@/components/ml/dimred/DimRedCompare'), { ssr: false })
+const DimRedLiveSandbox = dynamic(() => import('@/components/ml/dimred/DimRedLiveSandbox'), { ssr: false })
 
 const PCA_CODE = `from sklearn.decomposition import PCA
 
@@ -101,47 +101,6 @@ const COMPARISON_FRAMES = [
   </div>,
 ]
 
-function DimRedSandbox() {
-  const [nComponents, setNComponents] = useState(2)
-  const [method, setMethod] = useState<'pca' | 'lda' | 'tsne'>('pca')
-  const [perplexity, setPerplexity] = useState(30)
-
-  return (
-    <SandboxPanel
-      title="Dimensionality Reduction — Parameter Sandbox"
-      controls={
-        <>
-          <Select
-            label="Method"
-            options={[
-              { value: 'pca', label: 'PCA' },
-              { value: 'lda', label: 'LDA' },
-              { value: 'tsne', label: 't-SNE' },
-            ]}
-            value={method}
-            onChange={v => setMethod(v as 'pca' | 'lda' | 'tsne')}
-          />
-          <Slider label="Components" min={1} max={3} step={1} value={nComponents} onChange={setNComponents} />
-          {method === 'tsne' && (
-            <Slider label="Perplexity" min={5} max={50} step={5} value={perplexity} onChange={setPerplexity} />
-          )}
-        </>
-      }
-      viz={
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', lineHeight: 1.8 }}>
-          <div>method: <strong style={{ color: 'var(--ink)' }}>{method.toUpperCase()}</strong></div>
-          <div>n_components: <strong style={{ color: 'var(--ink)' }}>{nComponents}</strong></div>
-          {method === 'tsne' && <div>perplexity: <strong style={{ color: 'var(--ink)' }}>{perplexity}</strong></div>}
-          <div style={{ marginTop: '1rem', color: 'var(--ink-soft)', fontSize: '0.85em' }}>
-            {method === 'pca' && 'Linear, preserves global variance'}
-            {method === 'lda' && 'Supervised, maximizes class separation'}
-            {method === 'tsne' && 'Nonlinear, preserves local structure'}
-          </div>
-        </div>
-      }
-    />
-  )
-}
 
 export default function DimRedPage() {
   return (
@@ -180,6 +139,13 @@ export default function DimRedPage() {
             <strong style={{ color: 'var(--ink)' }}>3D view:</strong> Three clusters in 3D space with principal component axes (red = PC1, blue = PC2, green = PC3). Drag to orbit and see how the axes align with the directions of maximum spread.
           </p>
           <PointCloud3D />
+        </div>
+
+        <div style={{ marginTop: '2.5rem' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+            3D ↔ 2D Linked View
+          </h3>
+          <LinkedPCAView />
         </div>
 
         <CodeDrawer label="sklearn — PCA" code={PCA_CODE} />
@@ -248,6 +214,16 @@ export default function DimRedPage() {
           {reset => <TSNE key={reset} />}
         </Playground>
 
+        <div style={{ marginTop: '2.5rem' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+            Animated t-SNE
+          </h3>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '1rem', maxWidth: 'var(--measure)' }}>
+            Watch gradient descent in action — points start at random positions and form clusters as KL divergence falls.
+          </p>
+          <RunTSNE />
+        </div>
+
         <CodeDrawer label="sklearn — TSNE" code={TSNE_CODE} />
       </section>
 
@@ -311,11 +287,18 @@ export default function DimRedPage() {
           {reset => <Comparison key={reset} />}
         </Playground>
 
+        <div style={{ marginTop: '2.5rem' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+            PCA vs LDA — Drag to Compare
+          </h3>
+          <DimRedCompare />
+        </div>
+
         <CodeDrawer label="sklearn — PCA / LDA / TSNE" code={COMPARISON_CODE} />
         <hr className="section-rule" />
       </section>
 
-      <DimRedSandbox />
+      <DimRedLiveSandbox />
 
     </Chapter>
   )

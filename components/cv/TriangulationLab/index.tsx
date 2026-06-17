@@ -10,28 +10,28 @@ export function TriangulationLab() {
   const [timescale, setTimescale] = useState(1.0);
 
   return (
-    <div className="flex flex-col h-[600px] w-full bg-white border border-slate-100 shadow-sm rounded-sm overflow-hidden relative group">
-      <div className="flex items-center justify-between p-6 border-b border-slate-50 bg-[#FDFCFB]">
+    <div className="flex flex-col h-[600px] w-full bg-paper border border-rule shadow-sm rounded overflow-hidden relative group">
+      <div className="flex items-center justify-between p-6 border-b border-rule bg-paper-warm">
         <div className="flex gap-4">
           <button
             onClick={() => setMode('synthetic')}
-            className={`px-4 py-1.5 rounded-sm text-[10px] font-sans font-bold uppercase tracking-[0.2em] transition-all ${mode === 'synthetic' ? 'bg-indigo-900 text-white shadow-md' : 'text-slate-400 hover:text-slate-600'}`}
+            className={`px-4 py-1.5 rounded-sm text-xs font-sans font-medium uppercase tracking-wider transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${mode === 'synthetic' ? 'bg-accent text-paper shadow-sm' : 'text-ink-soft hover:text-ink'}`}
           >
             Synthetic
           </button>
           <button
             onClick={() => setMode('real')}
-            className={`px-4 py-1.5 rounded-sm text-[10px] font-sans font-bold uppercase tracking-[0.2em] transition-all ${mode === 'real' ? 'bg-indigo-900 text-white shadow-md' : 'text-slate-400 hover:text-slate-600'}`}
+            className={`px-4 py-1.5 rounded-sm text-xs font-sans font-medium uppercase tracking-wider transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent ${mode === 'real' ? 'bg-accent text-paper shadow-sm' : 'text-ink-soft hover:text-ink'}`}
           >
             Empirical
           </button>
         </div>
         <div className="flex items-center gap-6">
-          <label className="text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest italic">Temporal Scale: {timescale.toFixed(1)}x</label>
+          <label className="text-xs font-sans font-medium text-ink-soft uppercase tracking-wider italic">Temporal Scale: {timescale.toFixed(1)}x</label>
           <input
             type="range" min="0" max="2" step="0.1" value={timescale}
             onChange={(e) => setTimescale(parseFloat(e.target.value))}
-            className="w-32 h-px bg-slate-200 appearance-none cursor-pointer accent-indigo-900"
+            className="w-32 h-px bg-rule appearance-none cursor-pointer accent-ink"
           />
         </div>
       </div>
@@ -46,7 +46,7 @@ export function TriangulationLab() {
 
           <OrbitControls makeDefault />
         </Canvas>
-        <div className="absolute bottom-6 left-6 text-slate-300 text-[9px] font-sans font-bold uppercase tracking-[0.3em] pointer-events-none italic">
+        <div className="absolute bottom-6 left-6 text-ink-soft text-xs font-sans font-medium uppercase tracking-wider pointer-events-none italic">
           Fig. 4.B — Ray-Intersection Simulation
         </div>
       </div>

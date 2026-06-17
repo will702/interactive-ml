@@ -9,9 +9,9 @@ interface Props {
 
 export function Callout({ title, children, type = 'tip' }: Props) {
   const styles = {
-    tip: 'bg-[#F9F7F2] border-t border-t-[#B45309] text-slate-800',
-    info: 'bg-[#F0F4F8] border-t border-t-[#3B82F6] text-slate-800',
-    warning: 'bg-[#FFF0F0] border-t border-t-rose-600 text-slate-800',
+    tip: 'bg-paper-warm border-t border-t-[#B45309] text-ink',
+    info: 'bg-[#F0F4F8] border-t border-t-[#3B82F6] text-ink',
+    warning: 'bg-[#FFF0F0] border-t border-t-rose-600 text-ink',
   };
 
   const Icons = {
@@ -28,12 +28,9 @@ export function Callout({ title, children, type = 'tip' }: Props) {
         <Icon size={14} className="shrink-0" />
         <span>Annotation // {title}</span>
       </div>
-      <div className="text-base leading-relaxed font-serif italic text-slate-700">
+      <div className="text-base leading-relaxed font-serif italic text-ink-soft">
         {children}
       </div>
-      {/* Decorative texture overlay for callout */}
-      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none grayscale"
-           style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
     </div>
   );
 }

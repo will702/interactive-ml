@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="en"
       className={`${geist.variable} ${geistMono.variable} ${sourceSerif.variable}`}
     >
-      <body className="flex h-screen overflow-hidden bg-[#FDFCFB]">
+      <body className="flex h-screen overflow-hidden bg-paper">
           <Sidebar />
           <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
             <div className="px-6 md:px-12 py-8">

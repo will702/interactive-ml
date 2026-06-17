@@ -27,7 +27,7 @@ export function FeatureMatching() {
       setResult(`data:image/jpeg;base64,${res.result_image}`);
       setMatchCount(res.match_count);
     } catch (e: unknown) {
-      setError((e as Error).message);
+      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setIsProcessing(false);
     }

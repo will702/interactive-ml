@@ -28,7 +28,7 @@ export function HomographyDemo() {
       setResult(`data:image/jpeg;base64,${res.result_image}`);
       setInliers(res.inlier_count);
     } catch (e: unknown) {
-      setError((e as Error).message);
+      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setIsProcessing(false);
     }

@@ -28,7 +28,7 @@ export function HarrisDemo() {
       setResult(`data:image/jpeg;base64,${res.result_image}`);
       setCornerCount(res.corner_count);
     } catch (e: unknown) {
-      setError((e as Error).message);
+      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setIsProcessing(false);
     }

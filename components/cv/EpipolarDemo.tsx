@@ -49,7 +49,7 @@ export function EpipolarDemo() {
       setFMatrix((res as { F_matrix: number[][] }).F_matrix);
       setInliers((res as { inlier_count: number }).inlier_count);
     } catch (e: unknown) {
-      setError((e as Error).message);
+      setError(e instanceof Error ? e.message : String(e));
     } finally {
       setIsProcessing(false);
     }

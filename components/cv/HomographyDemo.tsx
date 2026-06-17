@@ -58,56 +58,60 @@ export function HomographyDemo() {
             ]}
           />
 
-          <div className="bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-800/50 p-6 rounded-sm">
-             <div className="flex items-center justify-between mb-4">
-               <div className="flex items-center gap-3">
-                 <ShieldCheck size={18} className="text-indigo-600 dark:text-indigo-400" />
-                 <h4 className="font-bold text-indigo-900 dark:text-indigo-100 uppercase tracking-widest text-xs">Solver Consensus</h4>
-               </div>
-               {inliers !== null && !isProcessing && (
-                 <span className="bg-indigo-900 text-white text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-widest">Verified</span>
-               )}
-             </div>
+          <div className="bg-accent-soft border border-rule p-6 rounded-sm">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-3">
+                <ShieldCheck size={18} className="text-accent" />
+                <h4 className="font-sans font-medium text-ink uppercase tracking-wider text-[10px]">Solver Consensus</h4>
+              </div>
+              {inliers !== null && !isProcessing && (
+                <span className="bg-ink text-paper text-[10px] font-medium px-2 py-1 rounded-sm uppercase tracking-wider">Verified</span>
+              )}
+            </div>
 
-             {isProcessing ? (
-               <div className="flex items-center gap-3 text-indigo-600 dark:text-indigo-400 font-bold">
-                 <Loader2 className="animate-spin" size={20} />
-                 <span>Estimating homography matrix...</span>
-               </div>
-             ) : inliers !== null ? (
-               <div className="space-y-1">
-                 <p className="text-indigo-900 dark:text-indigo-200 text-lg font-bold leading-none">
-                    <span className="text-3xl font-black">{inliers}</span> Inliers
-                 </p>
-                 <p className="text-indigo-600 dark:text-indigo-400/70 text-sm font-medium">Successfully matched points after outlier rejection.</p>
-               </div>
-             ) : (
-               <p className="text-slate-400 text-sm italic font-medium">Ready to compute perspective warp...</p>
-             )}
+            {isProcessing ? (
+              <div className="flex items-center gap-3 text-accent font-medium text-sm">
+                <Loader2 className="animate-spin" size={20} />
+                <span>Estimating homography matrix...</span>
+              </div>
+            ) : inliers !== null ? (
+              <div className="space-y-1">
+                <p className="text-ink text-lg font-bold leading-none">
+                  <span className="text-3xl font-bold">{inliers}</span> Inliers
+                </p>
+                <p className="text-ink-soft text-sm font-medium">Successfully matched points after outlier rejection.</p>
+              </div>
+            ) : (
+              <p className="text-ink-soft text-sm italic font-medium">Ready to compute perspective warp...</p>
+            )}
           </div>
         </div>
       </div>
 
-      {error && <p className="text-rose-500 text-sm font-medium bg-rose-50 dark:bg-rose-900/20 p-4 rounded-sm border border-rose-100 dark:border-rose-800 text-center">{error}</p>}
+      {error && (
+        <p className="text-accent text-[10px] font-sans font-medium bg-accent-soft p-4 border border-rule uppercase tracking-wider text-center">
+          {error}
+        </p>
+      )}
 
       <div className="relative group">
-        <div className="relative rounded-sm overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl aspect-video bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
+        <div className="relative rounded-sm overflow-hidden border border-rule aspect-video bg-paper-warm flex items-center justify-center">
           {result ? (
             <Image src={result} alt="Warped Overlay" fill className="object-contain" unoptimized />
           ) : (
-            <div className="flex flex-col items-center gap-4 text-slate-300 dark:text-slate-700">
-              <Wand2 size={64} strokeWidth={1} className="opacity-40 animate-pulse" />
-              <p className="font-bold uppercase tracking-[0.2em] text-xs">Awaiting Warp</p>
+            <div className="flex flex-col items-center gap-4 text-ink-soft">
+              <Wand2 size={64} strokeWidth={1} className="opacity-20 animate-pulse" />
+              <p className="font-sans font-medium uppercase tracking-[0.2em] text-[10px]">Awaiting Warp</p>
             </div>
           )}
 
           {isProcessing && (
-            <div className="absolute inset-0 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md flex flex-col items-center justify-center gap-4">
-               <div className="relative">
-                 <div className="w-20 h-20 border-4 border-indigo-500/10 border-t-indigo-600 rounded-full animate-spin"></div>
-                 <Wand2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-indigo-600" size={24} />
-               </div>
-               <span className="text-indigo-900 dark:text-indigo-100 font-black uppercase tracking-widest text-xs">Solving RANSAC...</span>
+            <div className="absolute inset-0 bg-paper/70 backdrop-blur-md flex flex-col items-center justify-center gap-4">
+              <div className="relative">
+                <div className="w-20 h-20 border-4 border-accent/10 border-t-accent rounded-full animate-spin"></div>
+                <Wand2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-accent" size={24} />
+              </div>
+              <span className="text-ink font-medium uppercase tracking-wider text-[10px]">Solving RANSAC...</span>
             </div>
           )}
         </div>

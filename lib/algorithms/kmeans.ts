@@ -61,11 +61,17 @@ export function runKMeans(
   points: [number, number][],
   k: number,
   steps: number,
-  seed = 42
+  seed = 42,
+  initialCentroids?: [number, number][]
 ): KMeansState[] {
-  const rng = mulberry32(seed)
-  const shuffled = [...Array(points.length).keys()].sort(() => rng() - 0.5)
-  let centroids: [number, number][] = shuffled.slice(0, k).map(i => [points[i][0], points[i][1]])
+  let centroids: [number, number][]
+  if (initialCentroids && initialCentroids.length === k) {
+    centroids = initialCentroids.map(c => [c[0], c[1]] as [number, number])
+  } else {
+    const rng = mulberry32(seed)
+    const shuffled = [...Array(points.length).keys()].sort(() => rng() - 0.5)
+    centroids = shuffled.slice(0, k).map(i => [points[i][0], points[i][1]] as [number, number])
+  }
 
   const states: KMeansState[] = []
   let prevAssignments: number[] | null = null

@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import dynamic from 'next/dynamic'
 import Chapter from '@/components/ml/primitives/Chapter'
 import Scrolly from '@/components/scrolly/Scrolly'
@@ -10,10 +10,15 @@ import Figure from '@/components/ml/primitives/Figure'
 import SandboxPanel from '@/components/playground/SandboxPanel'
 import Slider from '@/components/playground/Slider'
 import Select from '@/components/playground/Select'
+import { InteractiveScatter, Point } from '@/components/ml/primitives/InteractiveScatter'
+import { runKMeans } from '@/lib/algorithms/kmeans'
+import { runDBSCAN } from '@/lib/algorithms/dbscan'
+import { classColor } from '@/lib/scales'
 
 const KMeans = dynamic(() => import('@/components/ml/clustering/KMeans'), { ssr: false })
 const Hierarchical = dynamic(() => import('@/components/ml/clustering/Hierarchical'), { ssr: false })
 const DBSCAN = dynamic(() => import('@/components/ml/clustering/DBSCAN'), { ssr: false })
+const ClusterCompare = dynamic(() => import('@/components/ml/clustering/ClusterCompare'), { ssr: false })
 
 const KMEANS_CODE = `from sklearn.cluster import KMeans
 
@@ -89,11 +94,50 @@ const DBSCAN_FRAMES = [
   </div>,
 ]
 
+const CANVAS_W = 320
+const CANVAS_H = 280
+
+// Convert normalized 0-1 point coords to [-5, 5] domain for clustering algorithms
+function normToData(p: Point): [number, number] {
+  return [p.x * 10 - 5, (1 - p.y) * 10 - 5]
+}
+
 function ClusterSandbox() {
   const [k, setK] = useState(3)
-  const [eps, setEps] = useState(0.5)
-  const [minSamples, setMinSamples] = useState(5)
+  const [eps, setEps] = useState(1.5)
+  const [minSamples, setMinSamples] = useState(3)
   const [algo, setAlgo] = useState<'kmeans' | 'dbscan'>('kmeans')
+  const [points, setPoints] = useState<Point[]>([])
+
+  const dataPts = useMemo<[number, number][]>(
+    () => points.map(normToData),
+    [points]
+  )
+
+  // Run clustering on painted points
+  const clusterResult = useMemo(() => {
+    if (dataPts.length < 2) return null
+    if (algo === 'kmeans') {
+      if (dataPts.length < k) return null
+      const states = runKMeans(dataPts, k, 20, 42)
+      const final = states[states.length - 1]
+      return { assignments: final.assignments, centroids: final.centroids, type: 'kmeans' as const }
+    } else {
+      const res = runDBSCAN(dataPts, eps, minSamples)
+      return { assignments: res.assignments, pointTypes: res.pointTypes, type: 'dbscan' as const }
+    }
+  }, [dataPts, algo, k, eps, minSamples])
+
+  const clusterCount = useMemo(() => {
+    if (!clusterResult) return 0
+    const max = Math.max(...clusterResult.assignments)
+    return max === -1 ? 0 : max + 1
+  }, [clusterResult])
+
+  const noiseCount = useMemo(() => {
+    if (!clusterResult) return 0
+    return clusterResult.assignments.filter(a => a === -1).length
+  }, [clusterResult])
 
   return (
     <SandboxPanel
@@ -104,32 +148,99 @@ function ClusterSandbox() {
             label="Algorithm"
             options={[{ value: 'kmeans', label: 'K-Means' }, { value: 'dbscan', label: 'DBSCAN' }]}
             value={algo}
-            onChange={v => setAlgo(v as 'kmeans' | 'dbscan')}
+            onChange={v => { setAlgo(v as 'kmeans' | 'dbscan'); setPoints([]) }}
           />
           {algo === 'kmeans' && (
             <Slider label="K (clusters)" min={2} max={8} step={1} value={k} onChange={setK} />
           )}
           {algo === 'dbscan' && (
             <>
-              <Slider label="ε (epsilon)" min={0.1} max={2.0} step={0.1} value={eps} onChange={setEps} />
-              <Slider label="Min Samples" min={2} max={15} step={1} value={minSamples} onChange={setMinSamples} />
+              <Slider label="ε (epsilon)" min={0.3} max={3.0} step={0.1} value={eps} onChange={setEps} />
+              <Slider label="Min Samples" min={2} max={10} step={1} value={minSamples} onChange={setMinSamples} />
             </>
           )}
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', lineHeight: 1.6 }}>
+            <div>Points: {points.length}</div>
+            {clusterResult && <div>Clusters: {clusterCount}</div>}
+            {clusterResult && algo === 'dbscan' && <div>Noise: {noiseCount}</div>}
+          </div>
+          <button
+            onClick={() => setPoints([])}
+            style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.2rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer', color: 'var(--ink-soft)', alignSelf: 'flex-start' }}
+          >
+            Clear canvas
+          </button>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', opacity: 0.7 }}>
+            Paint points on the canvas, then adjust parameters to see how clustering changes in real time.
+          </div>
         </>
       }
       viz={
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', lineHeight: 1.8 }}>
-          <div>algorithm: <strong style={{ color: 'var(--ink)' }}>{algo}</strong></div>
-          {algo === 'kmeans' && <div>k: <strong style={{ color: 'var(--ink)' }}>{k}</strong></div>}
-          {algo === 'dbscan' && <>
-            <div>eps: <strong style={{ color: 'var(--ink)' }}>{eps}</strong></div>
-            <div>min_samples: <strong style={{ color: 'var(--ink)' }}>{minSamples}</strong></div>
-          </>}
-          <div style={{ marginTop: '1rem', color: 'var(--ink-soft)', fontSize: '0.85em' }}>
-            {algo === 'kmeans'
-              ? `Partitions data into exactly ${k} clusters`
-              : `Finds dense regions with radius ${eps}, min ${minSamples} points`}
-          </div>
+        <div>
+          <InteractiveScatter
+            points={points}
+            onChange={pts => {
+              // When clustering, show colors on existing points; raw paint uses label=-1
+              setPoints(pts.map(p => ({ ...p, label: -1 })))
+            }}
+            width={CANVAS_W}
+            height={CANVAS_H}
+            mode="paint"
+            activeLabel={-1}
+          >
+            {/* Overlay: cluster-colored circles from result */}
+            {clusterResult && points.map((pt, i) => {
+              const assignment = clusterResult.assignments[i]
+              if (assignment === undefined) return null
+              return (
+                <circle
+                  key={`cl-${i}`}
+                  cx={pt.x * CANVAS_W}
+                  cy={pt.y * CANVAS_H}
+                  r={6}
+                  fill={assignment === -1 ? '#aaa' : classColor(assignment)}
+                  fillOpacity={0.8}
+                  stroke="var(--paper)"
+                  strokeWidth={1.5}
+                  style={{ pointerEvents: 'none' }}
+                />
+              )
+            })}
+
+            {/* K-Means centroids overlay */}
+            {clusterResult && clusterResult.type === 'kmeans' && clusterResult.centroids.map((c, i) => {
+              // Convert data coords back to canvas coords
+              const cx = ((c[0] + 5) / 10) * CANVAS_W
+              const cy = (1 - (c[1] + 5) / 10) * CANVAS_H
+              const r = 8
+              const pts: string[] = []
+              for (let s = 0; s < 8; s++) {
+                const angle = (s * Math.PI) / 4 - Math.PI / 2
+                const ri = s % 2 === 0 ? r : r * 0.45
+                pts.push(`${cx + ri * Math.cos(angle)},${cy + ri * Math.sin(angle)}`)
+              }
+              return (
+                <path
+                  key={`c-${i}`}
+                  d={`M${pts.join('L')}Z`}
+                  fill={classColor(i)}
+                  stroke="var(--ink)"
+                  strokeWidth={1.5}
+                  style={{ pointerEvents: 'none' }}
+                />
+              )
+            })}
+          </InteractiveScatter>
+          {points.length < 2 && (
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', marginTop: '0.5rem', textAlign: 'center' }}>
+              Paint points on the canvas to cluster them
+            </div>
+          )}
+          {algo === 'kmeans' && points.length > 0 && points.length < k && (
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'oklch(0.55 0.18 25)', marginTop: '0.5rem', textAlign: 'center' }}>
+              Need at least {k} points for k={k}
+            </div>
+          )}
         </div>
       }
     />
@@ -250,6 +361,19 @@ export default function ClusteringPage() {
 
         <CodeDrawer label="sklearn — DBSCAN" code={DBSCAN_CODE} />
       </section>
+
+      <hr className="section-rule" />
+
+      {/* ── K-Means vs DBSCAN comparison ── */}
+      <section>
+        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>K-Means vs DBSCAN</h2>
+        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+          On non-convex data — like the two-moons dataset — K-Means imposes a linear partition (Voronoi cells), splitting each crescent in half. DBSCAN follows the actual density, recovering the correct crescent shapes. Drag the divider to compare.
+        </p>
+        <ClusterCompare />
+      </section>
+
+      <hr className="section-rule" />
 
       <ClusterSandbox />
 

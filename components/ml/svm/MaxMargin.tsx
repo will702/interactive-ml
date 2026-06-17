@@ -213,7 +213,7 @@ function MaxMarginPlayground({ C: cProp }: { C?: number }) {
 
   // Refit when C changes
   useEffect(() => {
-    refit(points, activeC)
+    refit(points, activeC) // eslint-disable-line react-hooks/set-state-in-effect
   }, [activeC]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleChange = useCallback((pts: Point[]) => {

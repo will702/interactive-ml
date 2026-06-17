@@ -80,7 +80,7 @@ export default function DecisionTreeSplit({ progress, dataset = 'blobs', maxDept
 
   // Initialize customPoints when dataset changes (reset user edits)
   useEffect(() => {
-    setCustomPoints(null)
+    setCustomPoints(null) // eslint-disable-line react-hooks/set-state-in-effect
   }, [activeDataset])
 
   const displayISPoints = customPoints ?? baseISPoints
@@ -107,7 +107,7 @@ export default function DecisionTreeSplit({ progress, dataset = 'blobs', maxDept
 
   // Keep trainedPoints in sync when customPoints is reset (dataset change)
   useEffect(() => {
-    setTrainedPoints(displayISPoints)
+    setTrainedPoints(displayISPoints) // eslint-disable-line react-hooks/set-state-in-effect
   }, [baseISPoints]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const trainDomainPoints = useMemo(

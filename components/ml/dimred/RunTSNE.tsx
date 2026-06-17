@@ -40,18 +40,11 @@ interface Props {
 }
 
 export default function RunTSNE({ perplexity = 15, maxIter = 150 }: Props) {
-  const [dataset, setDataset] = useState<'blobs' | 'iris'>('blobs')
   const [playPerplexity, setPlayPerplexity] = useState(perplexity)
 
   const data = useMemo(
-    () => dataset === 'iris'
-      ? (() => {
-          // Import inline to avoid circular — just use gaussianBlobs as proxy for demo
-          // (irisData only has 2 classes; blobs more visually distinct for t-SNE)
-          return gaussianBlobs(3, 50, 1.0, 42)
-        })()
-      : gaussianBlobs(3, 50, 1.0, 42),
-    [dataset]
+    () => gaussianBlobs(3, 50, 1.0, 42),
+    []
   )
 
   const pts = useMemo(() => data.map(p => [p.x, p.y] as [number, number]), [data])
@@ -77,9 +70,9 @@ export default function RunTSNE({ perplexity = 15, maxIter = 150 }: Props) {
     }
   }, [])
 
-  // Reset when params change
+  // Reset when params change — setState calls here are intentional (reset-on-param-change)
   useEffect(() => {
-    stopAnimation()
+    stopAnimation() // eslint-disable-line react-hooks/set-state-in-effect
     setFrameIdx(0)
   }, [allStates, stopAnimation])
 

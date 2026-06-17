@@ -99,7 +99,7 @@ export default function SVMSandbox() {
 
   // Re-fit when params change
   useEffect(() => {
-    refit(points, kernel, C, gamma, degree)
+    refit(points, kernel, C, gamma, degree) // eslint-disable-line react-hooks/set-state-in-effect
   }, [kernel, C, gamma, degree]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleChange = useCallback((pts: Point[]) => {

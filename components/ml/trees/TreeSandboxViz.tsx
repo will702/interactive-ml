@@ -5,7 +5,7 @@
  * Accepts maxDepth, minSamples props and renders a live boundary
  * using InteractiveScatter as display canvas.
  */
-import { useMemo, useState, useCallback, useRef, useEffect } from 'react'
+import { useMemo, useState, useCallback, useRef } from 'react'
 import { gaussianBlobs } from '@/lib/data/synthetic'
 import { buildTree, predict } from '@/lib/algorithms/tree'
 import { classColor } from '@/lib/scales'

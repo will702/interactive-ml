@@ -39,6 +39,7 @@ export function BeforeAfterCompare({
   className,
 }: BeforeAfterCompareProps) {
   const [splitPct, setSplitPct] = useState(50)
+  const [isDragging, setIsDragging] = useState(false)
   const isDraggingRef = useRef(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -51,6 +52,7 @@ export function BeforeAfterCompare({
   const startDrag = useCallback((e: React.MouseEvent | React.TouchEvent) => {
     e.preventDefault()
     isDraggingRef.current = true
+    setIsDragging(true)
   }, [])
 
   const updateSplit = useCallback((clientX: number) => {
@@ -79,6 +81,7 @@ export function BeforeAfterCompare({
 
   const stopDrag = useCallback(() => {
     isDraggingRef.current = false
+    setIsDragging(false)
   }, [])
 
   useEffect(() => {
@@ -154,7 +157,7 @@ export function BeforeAfterCompare({
           display: 'flex',
           alignItems: 'stretch',
           gap: 0,
-          cursor: isDraggingRef.current ? 'col-resize' : 'default',
+          cursor: isDragging ? 'col-resize' : 'default',
         }}
       >
         {/* Left panel */}

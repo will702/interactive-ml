@@ -18,7 +18,7 @@
  */
 'use client'
 
-import { useCallback, useRef, ReactNode } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState, ReactNode } from 'react'
 
 export interface Point {
   x: number
@@ -81,7 +81,12 @@ export function InteractiveScatter({
   const lastPaintPxRef = useRef<{ x: number; y: number } | null>(null)
   // Stable ref to current points so event handlers don't close over stale state
   const pointsRef = useRef(points)
-  pointsRef.current = points
+  // Update synchronously before paint so event handlers never see a stale snapshot
+  useLayoutEffect(() => {
+    pointsRef.current = points
+  })
+  // Track drag index in state (for rendering) and ref (for event handlers)
+  const [dragIndex, setDragIndex] = useState(-1)
   // Stable refs to window listeners so they can be removed after a paint gesture ends
   const windowMouseMoveRef = useRef<((e: MouseEvent) => void) | null>(null)
   const windowMouseUpRef = useRef<((e: MouseEvent) => void) | null>(null)
@@ -158,6 +163,7 @@ export function InteractiveScatter({
       const nearIdx = findNear(e.clientX, e.clientY)
       if (nearIdx !== -1) {
         dragIndexRef.current = nearIdx
+        setDragIndex(nearIdx)
         didDragMoveRef.current = false
         return
       }
@@ -205,6 +211,7 @@ export function InteractiveScatter({
       const didMove = didDragMoveRef.current
 
       dragIndexRef.current = -1
+      setDragIndex(-1)
       didDragMoveRef.current = false
       isPaintingRef.current = false
       lastPaintPxRef.current = null
@@ -225,6 +232,7 @@ export function InteractiveScatter({
     // Paint mode is handled by window-level listeners set up on mousedown,
     // so we deliberately leave isPaintingRef alone here.
     dragIndexRef.current = -1
+    setDragIndex(-1)
     didDragMoveRef.current = false
   }, [])
 
@@ -264,7 +272,7 @@ export function InteractiveScatter({
         {points.map((pt, i) => {
           const cx = pt.x * width
           const cy = pt.y * height
-          const isActive = dragIndexRef.current === i
+          const isActive = dragIndex === i
           const r = isActive ? 8 : 6
           const color = LABEL_COLORS[pt.label] ?? 'var(--ink-soft)'
           return (

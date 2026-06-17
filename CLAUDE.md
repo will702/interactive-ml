@@ -4,7 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Goal
 
-Build an **interactive, minimalist study website for machine learning** — covering Sessions 15–22 from BINUS University (Decision Trees, Ensemble Learning, SVM, Clustering, Dimensionality Reduction). The site is a personal study tool: clean, fast, and rich in interactive visualizations.
+Build an **interactive, minimalist study website covering Machine Learning and Computer Vision** — a combined interactive learning platform with two tracks:
+
+- **Machine Learning** (Sessions 15–22, BINUS University): Decision Trees, Ensemble Learning, SVM, Clustering, Dimensionality Reduction.
+- **Computer Vision** (Interactive Lab Vol I): Image Filtering, Feature Detection, Camera Geometry, Epipolar Geometry.
+
+The site is a personal study tool: clean, fast, and rich in interactive visualizations.
+
+### Design System
+
+Unified OKLCH design tokens with Tailwind v4 `@theme` bridge, Geist (display/mono) + Source Serif 4 (body) typefaces. All color, spacing, and radius tokens are declared in `app/globals.css` and consumed via CSS custom properties (`var(--ink)`, `var(--paper)`, `var(--accent)`, etc.).
 
 ## Source Material
 
@@ -42,12 +51,22 @@ System deps: Node.js, Playwright, ffmpeg, Babel (inline React in HTML prototypes
 
 ## Dev Commands
 
-No build system yet — add commands here as the project is scaffolded. Start with `npx serve .` or `python3 -m http.server` for local preview.
+```bash
+bun dev          # start Next.js dev server (http://localhost:3000)
+bun run build    # production build
+bun run lint     # ESLint check
+```
 
 ## Content Coverage
 
-Sessions in `materials.md`:
+### Machine Learning (Sessions in `materials.md`)
 - **15–16**: Decision Tree, Bagging, Boosting (AdaBoost, Gradient Boosting), Random Forest, Stacking
 - **17–18**: SVM — Maximal Margin Classifier, Support Vector Classifier, Kernel Trick (Linear, Poly, RBF, Sigmoid)
 - **19–20**: Clustering — K-Means (Elbow/Silhouette), Hierarchical (Agglomerative, linkage types), DBSCAN
 - **21–22**: Dimensionality Reduction — PCA, LDA, t-SNE; comparison table included
+
+### Computer Vision (Routes under `/cv/`)
+- **`/cv/filtering`** (Vol I · Part 01): Spatial convolution, kernel design, edge detection
+- **`/cv/features`** (Vol I · Part 02): Harris corners, ORB matching, homography estimation
+- **`/cv/camera-model`** (Vol I · Part 03): Pinhole model, intrinsic and extrinsic parameters
+- **`/cv/epipolar`** (Vol I · Part 04): Fundamental matrix, epipolar lines, triangulation

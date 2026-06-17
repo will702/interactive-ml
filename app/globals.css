@@ -18,7 +18,7 @@
 
   /* Fonts — Next.js injects these as CSS vars at runtime; var() is allowed here */
   --font-sans:   var(--font-body);
-  --font-mono:   var(--font-mono);
+  --font-mono:   var(--font-code);
   --font-serif:  var(--font-display);
 }
 

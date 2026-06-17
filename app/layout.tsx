@@ -12,7 +12,7 @@ const geist = Geist({
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-mono",
+  variable: "--font-code",
   subsets: ["latin"],
 });
 

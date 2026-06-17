@@ -1,23 +1,26 @@
+'use client';
+
 import React from 'react';
+import dynamic from 'next/dynamic';
+import CVChapter from '@/components/cv/CVChapter';
 import { LessonSection } from '@/components/layout/LessonSection';
 import { EpipolarDemo } from '@/components/cv/EpipolarDemo';
-import { TriangulationViewer } from '@/components/cv/TriangulationViewer';
-import { TriangulationLab } from '@/components/cv/TriangulationLab';
 import MathExpr from '@/components/ml/primitives/Math';
+
+const TriangulationLab = dynamic(
+  () => import('@/components/cv/TriangulationLab').then(m => ({ default: m.TriangulationLab })),
+  { ssr: false }
+);
+
+const TriangulationViewer = dynamic(
+  () => import('@/components/cv/TriangulationViewer').then(m => ({ default: m.TriangulationViewer })),
+  { ssr: false }
+);
 
 export default function EpipolarPage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-24 pb-20">
-      <div className="text-center space-y-6 pt-12">
-        <h1 className="text-6xl font-serif font-medium text-ink tracking-tight leading-tight italic [text-wrap:balance]">
-          Epipolar Geometry
-        </h1>
-        <p className="text-sm font-sans text-ink-soft uppercase tracking-[0.4em] max-w-lg mx-auto">
-          Projective Constraints and Spatial Reconstruction in Stereo Vision
-        </p>
-        <p className="text-xs font-sans text-ink-soft uppercase tracking-wider">Vol. I · Part 04</p>
-        <div className="h-px w-32 bg-rule mx-auto mt-8" />
-      </div>
+    <CVChapter title="Epipolar Geometry" subtitle="Vol. I · Part 04 — Fundamental Matrix & Triangulation">
+      <div className="space-y-24 pb-20">
 
       <LessonSection title={<>The Fundamental Constraint <MathExpr tex="F" /></>}>
         <div className="space-y-8">
@@ -64,6 +67,8 @@ export default function EpipolarPage() {
           </p>
         </div>
       </LessonSection>
-    </div>
+
+      </div>
+    </CVChapter>
   );
 }

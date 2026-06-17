@@ -62,7 +62,7 @@ export function KernelEditor({ kernel, onChange }: KernelEditorProps) {
                   step="any"
                   value={Number(cell.toFixed(4))}
                   onChange={(e) => handleCellChange(r, c, e.target.value)}
-                  className="w-14 h-14 md:w-16 md:h-14 text-center rounded-sm bg-paper-warm text-ink font-mono font-medium text-xs focus:outline-none focus:outline-rule transition-all border border-rule hover:border-ink-soft"
+                  className="w-14 h-14 md:w-16 md:h-14 text-center rounded-sm bg-paper-warm text-ink font-mono font-medium text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent transition-all border border-rule hover:border-ink-soft"
                 />
               ))}
             </div>

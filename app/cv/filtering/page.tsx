@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import Chapter from '@/components/ml/primitives/Chapter';
-import Math from '@/components/ml/primitives/Math';
+import CVChapter from '@/components/cv/CVChapter';
+import MathExpr from '@/components/ml/primitives/Math';
 import { LessonSection } from '@/components/layout/LessonSection';
 import { ConvAnimation } from '@/components/cv/ConvAnimation';
 import { KernelEditor } from '@/components/cv/KernelEditor';
@@ -59,7 +59,7 @@ export default function FilteringPage() {
   };
 
   return (
-    <Chapter title="Image Filtering" subtitle="Vol. I · Part 01 — Principles of Spatial Convolution and Linear Operators">
+    <CVChapter title="Image Filtering" subtitle="Vol. I · Part 01 — Principles of Spatial Convolution and Linear Operators">
       <div className="space-y-24 pb-20">
 
         <LessonSection title="The Anatomy of Convolution">
@@ -75,11 +75,11 @@ export default function FilteringPage() {
             </p>
           </div>
           <p className="mt-8">
-            The mathematical operation for a kernel <Math>{`H`}</Math> and image <Math>{`I`}</Math> at pixel <Math>{`(x, y)`}</Math> is expressed as:
+            The mathematical operation for a kernel <MathExpr>{`H`}</MathExpr> and image <MathExpr>{`I`}</MathExpr> at pixel <MathExpr>{`(x, y)`}</MathExpr> is expressed as:
           </p>
           <div className="my-10 bg-paper-warm p-10 rounded-sm border border-rule shadow-inner relative overflow-hidden">
             <div className="relative z-10">
-              <Math block>{`(I * H)[x, y] = \\sum_{i=-k}^k \\sum_{j=-k}^k I[x-i, y-j] \\cdot H[i, j]`}</Math>
+              <MathExpr block>{`(I * H)[x, y] = \\sum_{i=-k}^k \\sum_{j=-k}^k I[x-i, y-j] \\cdot H[i, j]`}</MathExpr>
             </div>
             <div className="absolute top-0 right-0 p-4 font-sans text-[8px] font-medium text-ink-soft uppercase tracking-wider">
               Eq. 1.01
@@ -142,7 +142,7 @@ export default function FilteringPage() {
             <p>
               In deep learning, what we call &ldquo;convolution&rdquo; is mathematically often <strong>correlation</strong>.
               The only difference is that true mathematical convolution requires flipping the kernel horizontally
-              and vertically (<Math>{`180^\\circ`}</Math> rotation) before sliding it over the image.
+              and vertically (<MathExpr>{`180^\\circ`}</MathExpr> rotation) before sliding it over the image.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-paper p-10 border border-rule shadow-sm rounded-sm">
@@ -153,7 +153,7 @@ export default function FilteringPage() {
                       <select
                         value={cvcKernelName}
                         onChange={(e) => setCvcKernelName(e.target.value)}
-                        className="w-full p-3 pr-10 border border-rule rounded-sm bg-paper text-ink font-sans font-medium text-[10px] uppercase tracking-wider appearance-none focus:outline-none focus:outline-rule transition-all"
+                        className="w-full p-3 pr-10 border border-rule rounded-sm bg-paper text-ink font-sans font-medium text-[10px] uppercase tracking-wider appearance-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent transition-all"
                       >
                         <option value="Asymmetric Shift">Asymmetric Shift</option>
                         {Object.keys(KERNELS).map(name => (
@@ -163,9 +163,9 @@ export default function FilteringPage() {
                       <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-ink-soft" />
                    </div>
                    <div className="text-center">
-                      <Math block>{cvcKernelName === 'Asymmetric Shift'
+                      <MathExpr block>{cvcKernelName === 'Asymmetric Shift'
                         ? 'K = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}'
-                        : `\\text{${cvcKernelName}}`}</Math>
+                        : `\\text{${cvcKernelName}}`}</MathExpr>
                       <p className="text-[9px] text-ink-soft font-sans font-medium uppercase tracking-wider mt-4">
                         {cvcKernelName === 'Asymmetric Shift' ? 'Notice directional shift disparity' : 'Symmetric operator parity'}
                       </p>
@@ -209,6 +209,6 @@ export default function FilteringPage() {
         </LessonSection>
 
       </div>
-    </Chapter>
+    </CVChapter>
   );
 }

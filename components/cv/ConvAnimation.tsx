@@ -161,8 +161,7 @@ export function ConvAnimation() {
                 return (
                   <div
                     key={`${y}-${x}`}
-                    className={`w-12 h-12 flex items-center justify-center text-[10px] font-mono transition-all duration-300
-                      ${isUnderKernel ? 'ring-2 ring-inset z-10' : ''}`}
+                    className="w-12 h-12 flex items-center justify-center text-[10px] font-mono transition-all duration-300"
                     style={{
                       backgroundColor: getCellColor(val),
                       ...(isUnderKernel ? { outline: '2px solid var(--accent)', outlineOffset: '-2px' } : {}),

@@ -82,6 +82,9 @@ export function InteractiveScatter({
   // Stable ref to current points so event handlers don't close over stale state
   const pointsRef = useRef(points)
   pointsRef.current = points
+  // Stable refs to window listeners so they can be removed after a paint gesture ends
+  const windowMouseMoveRef = useRef<((e: MouseEvent) => void) | null>(null)
+  const windowMouseUpRef = useRef<((e: MouseEvent) => void) | null>(null)
   const getRect = () => svgRef.current?.getBoundingClientRect() ?? null
 
   /** Find the nearest point within HIT_RADIUS px, return its index or -1 */
@@ -118,6 +121,36 @@ export function InteractiveScatter({
         lastPaintPxRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
         const norm = clientToNorm(e.clientX, e.clientY, rect)
         onChange([...pointsRef.current, { ...norm, label: activeLabel }])
+
+        // Attach window-level listeners so the paint gesture survives leaving the SVG
+        const handleWindowMouseMove = (ev: MouseEvent) => {
+          const r = getRect()
+          if (!r || !isPaintingRef.current) return
+          const curPx = { x: ev.clientX - r.left, y: ev.clientY - r.top }
+          const last = lastPaintPxRef.current
+          if (last && dist(curPx.x, curPx.y, last.x, last.y) < 15) return
+          lastPaintPxRef.current = curPx
+          const n = clientToNorm(ev.clientX, ev.clientY, r)
+          onChange([...pointsRef.current, { ...n, label: activeLabel }])
+        }
+
+        const handleWindowMouseUp = () => {
+          isPaintingRef.current = false
+          lastPaintPxRef.current = null
+          if (windowMouseMoveRef.current) {
+            window.removeEventListener('mousemove', windowMouseMoveRef.current)
+            windowMouseMoveRef.current = null
+          }
+          if (windowMouseUpRef.current) {
+            window.removeEventListener('mouseup', windowMouseUpRef.current)
+            windowMouseUpRef.current = null
+          }
+        }
+
+        windowMouseMoveRef.current = handleWindowMouseMove
+        windowMouseUpRef.current = handleWindowMouseUp
+        window.addEventListener('mousemove', handleWindowMouseMove)
+        window.addEventListener('mouseup', handleWindowMouseUp)
         return
       }
 
@@ -162,7 +195,7 @@ export function InteractiveScatter({
       }
 
     },
-    [mode, activeLabel, onChange, findNear],
+    [mode, activeLabel, onChange],
   )
 
   const handleMouseUp = useCallback(
@@ -188,18 +221,12 @@ export function InteractiveScatter({
   )
 
   const handleMouseLeave = useCallback(() => {
+    // Cancel a drag-to-move gesture when the cursor exits the SVG.
+    // Paint mode is handled by window-level listeners set up on mousedown,
+    // so we deliberately leave isPaintingRef alone here.
     dragIndexRef.current = -1
     didDragMoveRef.current = false
-    isPaintingRef.current = false
-    lastPaintPxRef.current = null
   }, [])
-
-  const handleSvgMouseDown = useCallback(
-    (e: React.MouseEvent<SVGSVGElement>) => {
-      handleMouseDown(e)
-    },
-    [handleMouseDown],
-  )
 
   const emptyCursor = mode === 'click' || mode === 'paint' ? 'crosshair' : 'default'
 
@@ -225,7 +252,7 @@ export function InteractiveScatter({
           display: 'block',
           userSelect: 'none',
         }}
-        onMouseDown={handleSvgMouseDown}
+        onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}

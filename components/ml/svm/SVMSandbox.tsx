@@ -9,7 +9,7 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react'
 import {
   trainLinearSVM, predictSVM,
-  trainKernelSVM, predictKernelSVM, kernelDecisionValue,
+  trainKernelSVM, predictKernelSVM,
 } from '@/lib/algorithms/svm-smo'
 import { classColor } from '@/lib/scales'
 import { InteractiveScatter, Point } from '@/components/ml/primitives/InteractiveScatter'
@@ -68,28 +68,11 @@ function predict(model: AnyModel, mx: number, my: number): number {
   return predictKernelSVM(model.m, [mx, my])
 }
 
-function decisionValue(model: AnyModel, mx: number, my: number): number {
-  if (model.type === 'linear') {
-    return model.m.w[0] * mx + model.m.w[1] * my + model.m.b
-  }
-  return kernelDecisionValue(
-    [mx, my],
-    model.m.supportVectors,
-    model.m.alphas,
-    model.m.svLabels,
-    model.m.b,
-    model.m.kernel,
-    model.m.gamma,
-    model.m.degree,
-  )
-}
 
-function getSupportVectors(model: AnyModel): number[][] {
-  return model.type === 'linear' ? model.m.supportVectors : model.m.supportVectors
-}
 
 export default function SVMSandbox() {
-  const [C, setC] = useState(1.0)
+  const [logC, setLogC] = useState(0) // log10 of C; range -2 to 3 = C from 0.01 to 1000
+  const C = Math.pow(10, logC)
   const [kernel, setKernel] = useState<KernelType>('rbf')
   const [gamma, setGamma] = useState(0.5)
   const [degree, setDegree] = useState(3)
@@ -105,6 +88,13 @@ export default function SVMSandbox() {
   const refit = useCallback((pts: Point[], k: KernelType, c: number, g: number, d: number) => {
     const m = fitModel(pts, k, c, g, d)
     setFittedModel(m)
+  }, [])
+
+  // Cleanup debounce on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+    }
   }, [])
 
   // Re-fit when params change
@@ -164,7 +154,7 @@ export default function SVMSandbox() {
     }
 
     // Support vector rings
-    const svs = getSupportVectors(fittedModel)
+    const svs = fittedModel.m.supportVectors
     const svRings = svs.map((sv, i) => {
       const nx = (sv[0] + 3) / 6
       const ny = 1 - (sv[1] + 3) / 6
@@ -178,11 +168,14 @@ export default function SVMSandbox() {
     return <>{cells}{boundaryEl}{svRings}</>
   }, [fittedModel])
 
-  const svCount = fittedModel ? getSupportVectors(fittedModel).length : 0
+  const svCount = fittedModel ? fittedModel.m.supportVectors.length : 0
 
   const controls = (
     <>
-      <Slider label="C (regularization)" min={0.1} max={10} step={0.1} value={C} onChange={setC} />
+      <Slider label="C (regularization)" min={-2} max={3} step={0.1} value={logC} onChange={setLogC} />
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', marginBottom: '0.4rem' }}>
+        C = {C.toFixed(2)}
+      </div>
       <Select
         label="Kernel"
         options={[

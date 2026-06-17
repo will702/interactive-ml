@@ -204,6 +204,13 @@ function MaxMarginPlayground({ C: cProp }: { C?: number }) {
     setModel(trainLinearSVM(xs, labels, C, 500))
   }, [])
 
+  // Cleanup debounce on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+    }
+  }, [])
+
   // Refit when C changes
   useEffect(() => {
     refit(points, activeC)

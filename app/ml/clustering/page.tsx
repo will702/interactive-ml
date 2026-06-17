@@ -130,7 +130,7 @@ function ClusterSandbox() {
 
   const clusterCount = useMemo(() => {
     if (!clusterResult) return 0
-    const max = Math.max(...clusterResult.assignments)
+    const max = clusterResult.assignments.reduce((m, v) => Math.max(m, v), -Infinity)
     return max === -1 ? 0 : max + 1
   }, [clusterResult])
 

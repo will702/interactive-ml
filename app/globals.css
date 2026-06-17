@@ -1,6 +1,28 @@
 @import "tailwindcss";
 
 /* ============================================================
+   @theme — Tailwind v4 utility bridge
+   Maps design tokens → Tailwind utility classes:
+     text-ink, bg-paper, border-rule, text-accent, etc.
+     font-sans (body), font-mono, font-serif (display)
+   ============================================================ */
+@theme {
+  /* Colors — duplicated from :root (Tailwind v4 @theme requires static values) */
+  --color-ink:          oklch(0.18 0.01 250);
+  --color-ink-soft:     oklch(0.40 0.01 250);
+  --color-paper:        oklch(0.99 0 0);
+  --color-paper-warm:   oklch(0.97 0.005 80);
+  --color-rule:         oklch(0.92 0.005 250);
+  --color-accent:       oklch(0.55 0.18 25);
+  --color-accent-soft:  oklch(0.92 0.05 25);
+
+  /* Fonts — Next.js injects these as CSS vars at runtime; var() is allowed here */
+  --font-sans:   var(--font-body);
+  --font-mono:   var(--font-mono);
+  --font-serif:  var(--font-display);
+}
+
+/* ============================================================
    reset.css — box-sizing, margin/padding resets
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

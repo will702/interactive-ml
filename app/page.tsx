@@ -5,6 +5,11 @@ import Link from 'next/link';
 
 const AmbientHero = dynamic(() => import('@/components/r3f/AmbientHero'), { ssr: false });
 
+const cardClass =
+  'group relative block h-full rounded-md border border-rule bg-paper p-6 text-inherit no-underline transition-[border-color,box-shadow] duration-150 hover:border-ink-soft hover:shadow-[0_4px_16px_oklch(0_0_0/0.06)]';
+
+const gridClass = 'grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))]';
+
 // ─── Completion Ring ──────────────────────────────────────────────────────────
 
 function CompletionRing({ storageKey }: { storageKey: string }) {
@@ -32,7 +37,7 @@ function CompletionRing({ storageKey }: { storageKey: string }) {
       width={32}
       height={32}
       aria-label={`${Math.round(pct * 100)}% complete`}
-      style={{ display: 'block' }}
+      className="block"
     >
       <circle cx={CX} cy={CY} r={R} fill="none" stroke="var(--rule)" strokeWidth={2} />
       <circle
@@ -133,60 +138,23 @@ interface MLCardProps {
 }
 
 function MLCard({ href, storageKey, sessions, label, desc, Icon }: MLCardProps) {
-  const [hovered, setHovered] = useState(false);
-
   return (
-    <Link
-      href={href}
-      style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div style={{
-        position: 'relative',
-        background: 'var(--paper)',
-        border: `1px solid ${hovered ? 'var(--ink-soft)' : 'var(--rule)'}`,
-        borderRadius: 'var(--radius)',
-        padding: '1.5rem',
-        transition: 'border-color 150ms ease, box-shadow 150ms ease',
-        boxShadow: hovered ? '0 4px 16px oklch(0 0 0 / 0.06)' : 'none',
-        height: '100%',
-      }}>
-        <div style={{ position: 'absolute', top: '1rem', right: '1rem' }}>
-          <CompletionRing storageKey={storageKey} />
-        </div>
-        <div style={{ marginBottom: '1rem' }}>
-          <Icon />
-        </div>
-        <p style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step--1)',
-          color: 'var(--ink-soft)',
-          marginBottom: '0.25rem',
-          letterSpacing: '.04em',
-        }}>
-          Session {sessions}
-        </p>
-        <h3 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step-1)',
-          fontWeight: 600,
-          color: 'var(--ink)',
-          marginBottom: '0.5rem',
-          lineHeight: 1.2,
-        }}>
-          {label}
-        </h3>
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'var(--step--1)',
-          color: 'var(--ink-soft)',
-          lineHeight: 1.55,
-          margin: 0,
-        }}>
-          {desc}
-        </p>
+    <Link href={href} className={cardClass}>
+      <div className="absolute right-4 top-4">
+        <CompletionRing storageKey={storageKey} />
       </div>
+      <div className="mb-4">
+        <Icon />
+      </div>
+      <p className="mb-1 font-serif text-[length:var(--step--1)] tracking-[0.04em] text-ink-soft">
+        Session {sessions}
+      </p>
+      <h3 className="mb-2 font-serif text-[length:var(--step-1)] font-semibold leading-[1.2] text-ink">
+        {label}
+      </h3>
+      <p className="font-sans text-[length:var(--step--1)] leading-[1.55] text-ink-soft">
+        {desc}
+      </p>
     </Link>
   );
 }
@@ -199,57 +167,20 @@ interface CVCardProps {
 }
 
 function CVCard({ href, vol, label, desc }: CVCardProps) {
-  const [hovered, setHovered] = useState(false);
-
   return (
-    <Link
-      href={href}
-      style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div style={{
-        position: 'relative',
-        background: 'var(--paper)',
-        border: `1px solid ${hovered ? 'var(--ink-soft)' : 'var(--rule)'}`,
-        borderRadius: 'var(--radius)',
-        padding: '1.5rem',
-        transition: 'border-color 150ms ease, box-shadow 150ms ease',
-        boxShadow: hovered ? '0 4px 16px oklch(0 0 0 / 0.06)' : 'none',
-        height: '100%',
-      }}>
-        <div style={{ marginBottom: '1rem' }}>
-          <CameraIcon />
-        </div>
-        <p style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step--1)',
-          color: 'var(--ink-soft)',
-          marginBottom: '0.25rem',
-          letterSpacing: '.04em',
-        }}>
-          {vol}
-        </p>
-        <h3 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step-1)',
-          fontWeight: 600,
-          color: 'var(--ink)',
-          marginBottom: '0.5rem',
-          lineHeight: 1.2,
-        }}>
-          {label}
-        </h3>
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'var(--step--1)',
-          color: 'var(--ink-soft)',
-          lineHeight: 1.55,
-          margin: 0,
-        }}>
-          {desc}
-        </p>
+    <Link href={href} className={cardClass}>
+      <div className="mb-4">
+        <CameraIcon />
       </div>
+      <p className="mb-1 font-serif text-[length:var(--step--1)] tracking-[0.04em] text-ink-soft">
+        {vol}
+      </p>
+      <h3 className="mb-2 font-serif text-[length:var(--step-1)] font-semibold leading-[1.2] text-ink">
+        {label}
+      </h3>
+      <p className="font-sans text-[length:var(--step--1)] leading-[1.55] text-ink-soft">
+        {desc}
+      </p>
     </Link>
   );
 }
@@ -318,81 +249,42 @@ const CV_MODULES = [
   },
 ] as const;
 
-// ─── Grid style ───────────────────────────────────────────────────────────────
-
-const gridStyle: React.CSSProperties = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-  gap: '1.25rem',
-};
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function Home() {
   return (
-    <div style={{ minHeight: '100dvh', background: 'var(--paper)', color: 'var(--ink)' }}>
+    <div className="min-h-[100dvh] bg-paper text-ink">
 
       {/* ── Hero ── */}
-      <header style={{ padding: '4rem 2rem 0', maxWidth: '56rem', margin: '0 auto' }}>
-        <p style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step--1)',
-          letterSpacing: '.12em',
-          textTransform: 'uppercase',
-          color: 'var(--ink-soft)',
-          marginBottom: '0.75rem',
-        }}>
+      <header className="mx-auto max-w-4xl px-8 pt-16">
+        <p className="mb-3 font-serif text-[length:var(--step--1)] uppercase tracking-[0.12em] text-ink-soft">
           Interactive Portfolio
         </p>
-        <h1 style={{
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step-4)',
-          fontWeight: 600,
-          lineHeight: 1.1,
-          color: 'var(--ink)',
-          marginBottom: '1rem',
-        }}>
+        <h1 className="mb-4 font-serif text-[length:var(--step-4)] font-semibold leading-[1.1] text-ink">
           Machine Learning &amp; Computer Vision
         </h1>
-        <p style={{
-          fontFamily: 'var(--font-body)',
-          fontSize: 'var(--step-0)',
-          color: 'var(--ink-soft)',
-          lineHeight: 1.6,
-          maxWidth: '52ch',
-        }}>
+        <p className="max-w-[52ch] font-sans text-[length:var(--step-0)] leading-relaxed text-ink-soft">
           Interactive study guides — built for understanding, not reading.
         </p>
       </header>
 
       {/* ── R3F scene ── */}
-      <div style={{ maxWidth: '56rem', margin: '0 auto', padding: '2rem 0 0' }}>
+      <div className="mx-auto max-w-4xl pt-8">
         <AmbientHero />
       </div>
 
       {/* ── Machine Learning section ── */}
-      <section style={{ maxWidth: '56rem', margin: '0 auto', padding: '3rem 2rem 0' }}>
-        <div style={{ marginBottom: '2rem' }}>
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--step-3)',
-            fontWeight: 600,
-            color: 'var(--ink)',
-            marginBottom: '0.25rem',
-          }}>
+      <section className="mx-auto max-w-4xl px-8 pt-12">
+        <div className="mb-8">
+          <h2 className="mb-1 font-serif text-[length:var(--step-3)] font-semibold text-ink">
             Machine Learning
           </h2>
-          <p style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--step--1)',
-            color: 'var(--ink-soft)',
-            letterSpacing: '.04em',
-          }}>
+          <p className="font-serif text-[length:var(--step--1)] tracking-[0.04em] text-ink-soft">
             Sessions 15–22 · BINUS University
           </p>
         </div>
 
-        <div style={gridStyle}>
+        <div className={gridClass}>
           {ML_CHAPTERS.map(ch => (
             <MLCard key={ch.href} {...ch} />
           ))}
@@ -400,33 +292,22 @@ export default function Home() {
       </section>
 
       {/* ── Divider ── */}
-      <div style={{ maxWidth: '56rem', margin: '3rem auto 0', padding: '0 2rem' }}>
-        <hr style={{ border: 'none', borderTop: '1px solid var(--rule)' }} />
+      <div className="mx-auto mt-12 max-w-4xl px-8">
+        <hr className="border-0 border-t border-rule" />
       </div>
 
       {/* ── Computer Vision section ── */}
-      <section style={{ maxWidth: '56rem', margin: '0 auto', padding: '3rem 2rem 4rem' }}>
-        <div style={{ marginBottom: '2rem' }}>
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--step-3)',
-            fontWeight: 600,
-            color: 'var(--ink)',
-            marginBottom: '0.25rem',
-          }}>
+      <section className="mx-auto max-w-4xl px-8 pb-16 pt-12">
+        <div className="mb-8">
+          <h2 className="mb-1 font-serif text-[length:var(--step-3)] font-semibold text-ink">
             Computer Vision
           </h2>
-          <p style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'var(--step--1)',
-            color: 'var(--ink-soft)',
-            letterSpacing: '.04em',
-          }}>
+          <p className="font-serif text-[length:var(--step--1)] tracking-[0.04em] text-ink-soft">
             Interactive Lab · Vol I
           </p>
         </div>
 
-        <div style={gridStyle}>
+        <div className={gridClass}>
           {CV_MODULES.map(mod => (
             <CVCard key={mod.href} {...mod} />
           ))}
@@ -434,16 +315,7 @@ export default function Home() {
       </section>
 
       {/* ── Footer ── */}
-      <footer style={{
-        borderTop: '1px solid var(--rule)',
-        padding: '1.5rem 2rem',
-        textAlign: 'center',
-        fontFamily: 'var(--font-display)',
-        fontSize: 'var(--step--1)',
-        color: 'var(--ink-soft)',
-        letterSpacing: '.06em',
-        maxWidth: '100%',
-      }}>
+      <footer className="border-t border-rule px-8 py-6 text-center font-serif text-[length:var(--step--1)] tracking-[0.06em] text-ink-soft">
         Machine Learning · Sessions 15–22 &nbsp;·&nbsp; Computer Vision · Vol I
       </footer>
     </div>

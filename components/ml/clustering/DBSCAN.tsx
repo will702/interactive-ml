@@ -26,11 +26,16 @@ interface Props {
   minPts?: number
 }
 
+function dist(a: [number, number], b: [number, number]): number {
+  return Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
+}
+
 export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: Props) {
   const isScene = progress !== undefined
 
   const [playEps, setPlayEps] = useState(0.6)
   const [playMinPts, setPlayMinPts] = useState(4)
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
 
   const activeEps = isScene ? (epsProp ?? 0.6) : playEps
   const activeMinPts = isScene ? (minPtsProp ?? 4) : playMinPts
@@ -62,6 +67,22 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
     [points, activeEps, activeMinPts]
   )
 
+  // ε in SVG pixels — based on xScale (using x-axis to convert distance)
+  const epsPx = useMemo(() => {
+    const x0 = xScale(0)
+    const xEps = xScale(activeEps)
+    return Math.abs(xEps - x0)
+  }, [xScale, activeEps])
+
+  // Neighbors of hovered point
+  const hoveredNeighbors = useMemo(() => {
+    if (hoveredIdx === null) return []
+    return points
+      .map((p, i) => ({ i, inRange: dist(points[hoveredIdx], p) <= activeEps && i !== hoveredIdx }))
+      .filter(d => d.inRange)
+      .map(d => d.i)
+  }, [hoveredIdx, points, activeEps])
+
   const getPointFill = (i: number) => {
     const { assignments } = result
     if (sceneStep === 0) return 'var(--ink-soft)'
@@ -86,6 +107,10 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
   const showLabels = sceneStep >= 3
   const showColors = sceneStep >= 1
 
+  // Tooltip for hovered point
+  const hoveredType = hoveredIdx !== null ? result.pointTypes[hoveredIdx] : null
+  const neighborCount = hoveredIdx !== null ? hoveredNeighbors.length : 0
+
   return (
     <div>
       {!isScene && (
@@ -108,6 +133,20 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
             />
             <span style={{ minWidth: '1.5ch' }}>{playMinPts}</span>
           </label>
+          {/* Hover readout */}
+          {hoveredIdx !== null && (
+            <span style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 'var(--step--2)',
+              color: hoveredType === 'core' ? 'var(--accent)' : hoveredType === 'border' ? 'var(--ink)' : '#aaa',
+              background: 'var(--paper-warm)',
+              border: '1px solid var(--rule)',
+              borderRadius: '4px',
+              padding: '0.15rem 0.4rem',
+            }}>
+              {neighborCount} neighbor{neighborCount !== 1 ? 's' : ''} → {hoveredType}
+            </span>
+          )}
         </div>
       )}
 
@@ -117,24 +156,62 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
         </div>
       )}
 
-      <svg width={W} height={H} role="img" aria-label="DBSCAN clustering visualization">
+      <svg
+        width={W} height={H}
+        role="img"
+        aria-label="DBSCAN clustering visualization"
+        style={{ cursor: !isScene ? 'crosshair' : 'default' }}
+      >
         <g transform={`translate(${MARGIN.left},${MARGIN.top})`}>
           <line x1={0} y1={INNER_H} x2={INNER_W} y2={INNER_H} stroke="var(--rule)" />
           <line x1={0} y1={0} x2={0} y2={INNER_H} stroke="var(--rule)" />
 
+          {/* ε circle around hovered point */}
+          {!isScene && hoveredIdx !== null && (
+            <circle
+              cx={xScale(points[hoveredIdx][0])}
+              cy={yScale(points[hoveredIdx][1])}
+              r={epsPx}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth={1.5}
+              strokeDasharray="4 3"
+              opacity={0.7}
+            />
+          )}
+
           {points.map((pt, i) => {
             const isNoise = result.assignments[i] === -1
             const showNoiseDot = showLabels && isNoise
+            const isHovered = !isScene && i === hoveredIdx
+            const isNeighbor = !isScene && hoveredIdx !== null && hoveredNeighbors.includes(i)
             return (
-              <g key={i}>
+              <g
+                key={i}
+                onMouseEnter={!isScene ? () => setHoveredIdx(i) : undefined}
+                onMouseLeave={!isScene ? () => setHoveredIdx(null) : undefined}
+                style={{ cursor: !isScene ? 'pointer' : 'default' }}
+              >
+                {/* Highlight ring for neighbors */}
+                {isNeighbor && (
+                  <circle
+                    cx={xScale(pt[0])}
+                    cy={yScale(pt[1])}
+                    r={getPointRadius(i) + 4}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth={1.5}
+                    opacity={0.5}
+                  />
+                )}
                 <circle
                   cx={xScale(pt[0])}
                   cy={yScale(pt[1])}
-                  r={getPointRadius(i)}
+                  r={isHovered ? getPointRadius(i) + 2 : getPointRadius(i)}
                   fill={showColors ? getPointFill(i) : 'var(--ink-soft)'}
-                  fillOpacity={getPointOpacity(i)}
-                  stroke="white"
-                  strokeWidth={0.8}
+                  fillOpacity={isNeighbor ? 1 : getPointOpacity(i)}
+                  stroke={isHovered ? 'var(--ink)' : 'white'}
+                  strokeWidth={isHovered ? 1.5 : 0.8}
                 />
                 {showNoiseDot && (
                   <text
@@ -143,6 +220,7 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
                     fontSize={8}
                     fill="#aaa"
                     fontFamily="var(--font-mono)"
+                    style={{ pointerEvents: 'none' }}
                   >
                     ×
                   </text>
@@ -162,6 +240,7 @@ export default function DBSCAN({ progress, eps: epsProp, minPts: minPtsProp }: P
         ) : (
           <span>ε = {activeEps.toFixed(2)}, MinPts = {activeMinPts}</span>
         )}
+        {!isScene && <span style={{ color: 'var(--ink-soft)', opacity: 0.6 }}>Hover a point to see its ε-neighborhood</span>}
       </div>
     </div>
   )

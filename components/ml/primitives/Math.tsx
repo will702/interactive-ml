@@ -3,20 +3,22 @@ import { useEffect, useRef } from 'react'
 import katex from 'katex'
 
 interface MathProps {
-  children: string
+  children?: string
+  tex?: string
   block?: boolean
 }
 
-export default function Math({ children, block = false }: MathProps) {
+export default function Math({ children, tex, block = false }: MathProps) {
+  const source = tex ?? children ?? ''
   const ref = useRef<HTMLSpanElement | HTMLDivElement>(null)
 
   useEffect(() => {
     if (!ref.current) return
-    katex.render(children, ref.current, {
+    katex.render(source, ref.current, {
       displayMode: block,
       throwOnError: false,
     })
-  }, [children, block])
+  }, [source, block])
 
   return block
     ? <div ref={ref as React.RefObject<HTMLDivElement>} className="katex-block" />

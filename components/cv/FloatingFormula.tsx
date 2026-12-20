@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import katex from 'katex';
+import MathExpr from '@/components/ml/primitives/Math';
 
 interface Props {
   latex: string;
@@ -19,18 +19,18 @@ export function FloatingFormula({ latex, title, position = 'top-right' }: Props)
 
   return (
     <div
-      className={`absolute ${positionClasses[position]} glass p-5 rounded-[2rem] w-[280px] max-w-[calc(100%-3rem)] z-10 shadow-2xl pointer-events-none select-none hidden md:block border border-white/20 dark:border-white/10`}
+      className={`absolute ${positionClasses[position]} glass pointer-events-none z-10 hidden w-[280px] max-w-[calc(100%-3rem)] select-none p-5 md:block`}
       aria-live="polite"
       role="region"
       aria-label={title || "Mathematical formula"}
     >
       {title && (
-        <h4 className="text-[10px] font-black uppercase tracking-widest mb-3 text-indigo-600 dark:text-indigo-400 opacity-80">
+        <h4 className="mb-3 text-[11px] font-medium uppercase tracking-[0.1em] text-accent">
           {title}
         </h4>
       )}
-      <div className="text-lg flex justify-center items-center min-h-[60px] bg-slate-900/5 dark:bg-white/5 rounded-2xl p-3 overflow-x-auto">
-        <span dangerouslySetInnerHTML={{ __html: katex.renderToString(latex, { throwOnError: false }) }} />
+      <div className="flex min-h-[60px] items-center justify-center overflow-x-auto rounded-md bg-surface-2 p-3 text-lg">
+        <MathExpr tex={latex} />
       </div>
     </div>
   );

@@ -63,10 +63,12 @@ export function projectPoints(
     const zImg = K[2][0]*xCam + K[2][1]*yCam + K[2][2]*zCam;
 
     // 3. Perspective divide
+    // If zImg is very close to 0 or behind camera, it might project weirdly,
+    // but we'll return it anyway so the caller can clip it if needed.
     return {
       x: xImg / zImg,
       y: yImg / zImg,
-      z: zCam // return zCam to help with depth clipping
+      z: zCam // return zCam to help with depth clipping (don't draw points behind camera)
     };
   });
 }

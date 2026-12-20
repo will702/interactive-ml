@@ -17,17 +17,17 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 h-20 bg-white/90 backdrop-blur-xl border-t border-slate-200 flex md:hidden items-center justify-around z-50 px-6 pb-2 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] rounded-t-xl">
+    <nav className="fixed bottom-0 left-0 right-0 h-20 bg-paper/90 backdrop-blur-xl border-t border-rule flex md:hidden items-center justify-around z-50 px-6 pb-2 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] rounded-t-xl">
       {links.map((link) => {
         const isActive = pathname === link.href;
         return (
           <Link
             key={link.href}
             href={link.href}
-            className={`flex flex-col items-center gap-2 transition-all duration-300 ${isActive ? 'text-indigo-900' : 'text-slate-400 hover:text-indigo-900'}`}
+            className={`flex flex-col items-center gap-1.5 transition-all duration-300 min-w-[44px] min-h-[44px] justify-center ${isActive ? 'text-accent' : 'text-ink-soft hover:text-accent'}`}
           >
             <link.icon size={18} strokeWidth={1.5} />
-            <span className="text-[8px] font-sans font-bold uppercase tracking-[0.2em]">{link.label}</span>
+            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.1em]">{link.label}</span>
           </Link>
         );
       })}

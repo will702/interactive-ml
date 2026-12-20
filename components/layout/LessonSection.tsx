@@ -7,16 +7,16 @@ interface LessonSectionProps {
 
 export function LessonSection({ title, children }: LessonSectionProps) {
   return (
-    <section className="mb-24 max-w-4xl">
+    <section className="mb-16">
       {title && (
-        <div className="mb-10">
-          <h2 className="text-4xl font-serif font-medium tracking-tight text-slate-900 italic leading-tight [text-wrap:balance]">
+        <div className="mb-8">
+          <h2 className="font-serif text-[var(--step-3)] font-semibold leading-tight tracking-[-0.01em] text-ink [text-wrap:balance]">
             {title}
           </h2>
-          <div className="h-px w-full bg-slate-200 mt-8" />
+          <div className="mt-5 h-px w-full bg-rule" />
         </div>
       )}
-      <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed text-lg font-serif selection:bg-indigo-100">
+      <div className="prose max-w-none">
         {children}
       </div>
     </section>

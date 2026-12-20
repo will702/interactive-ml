@@ -2,16 +2,25 @@
 import { ReactNode } from 'react'
 
 interface FigureProps {
-  number?: number
   caption: string
   children: ReactNode
+  /** Wrap the content in a bordered surface panel. */
+  framed?: boolean
+  /** Caption alignment. Defaults to left. */
+  align?: 'left' | 'center'
 }
 
-export default function Figure({ caption, children }: FigureProps) {
+export default function Figure({ caption, children, framed = false, align = 'left' }: FigureProps) {
   return (
-    <figure style={{ margin: '2rem 0' }}>
-      {children}
-      <figcaption style={{ marginTop: '0.5rem', fontFamily: 'var(--font-display)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', fontStyle: 'italic' }}>
+    <figure className="my-8">
+      {framed ? (
+        <div className="rounded-lg border border-rule bg-surface p-6 md:p-8">{children}</div>
+      ) : (
+        children
+      )}
+      <figcaption
+        className={`caption mt-3 ${align === 'center' ? 'text-center' : ''}`}
+      >
         {caption}
       </figcaption>
     </figure>

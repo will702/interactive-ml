@@ -8,9 +8,25 @@ import { Box } from '@react-three/drei';
 import * as THREE from 'three';
 
 const CAM1_POS: [number, number, number] = [-3, 1.5, 5];
-const CAM1_ROT: [number, number, number] = [0, -0.5, 0];
 const CAM2_POS: [number, number, number] = [3, 1.5, 5];
-const CAM2_ROT: [number, number, number] = [0, 0.5, 0];
+
+// Build an orientation whose local +z axis points at `target`.
+// Object3D.lookAt aims the local -z at the target, so we add a 180° yaw to
+// flip it: this keeps the VirtualCamera mesh (modelled along +z) and the
+// projection rays facing the same way — toward the reconstructed cube.
+function facingRotation(
+  pos: [number, number, number],
+  target: [number, number, number]
+): [number, number, number] {
+  const obj = new THREE.Object3D();
+  obj.position.set(...pos);
+  obj.lookAt(target[0], target[1], target[2]);
+  obj.rotateY(Math.PI);
+  return [obj.rotation.x, obj.rotation.y, obj.rotation.z];
+}
+
+const CAM1_ROT = facingRotation(CAM1_POS, [0, 0, 0]);
+const CAM2_ROT = facingRotation(CAM2_POS, [0, 0, 0]);
 
 interface SimulationSceneProps {
   mode: string;

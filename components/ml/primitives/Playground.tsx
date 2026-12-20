@@ -10,17 +10,17 @@ export default function Playground({ children, label = 'Playground' }: Playgroun
   const [resetKey, setResetKey] = useState(0)
 
   return (
-    <div style={{ margin: '2rem 0', border: '1px solid var(--rule)', borderRadius: 'var(--radius)', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.625rem 1rem', borderBottom: '1px solid var(--rule)', fontFamily: 'var(--font-display)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)' }}>
+    <div className="my-8 overflow-hidden rounded-md border border-rule">
+      <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 font-serif text-[length:var(--step--1)] text-ink-soft">
         <span>{label}</span>
         <button
           onClick={() => setResetKey(k => k + 1)}
-          style={{ background: 'none', border: '1px solid var(--rule)', borderRadius: 'var(--radius-sm)', padding: '0.2rem 0.6rem', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', transition: 'border-color 0.15s' }}
+          className="min-h-11 rounded-sm border border-rule bg-transparent px-2.5 py-1 text-[length:var(--step--1)] text-ink-soft transition-colors hover:border-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           Reset
         </button>
       </div>
-      <div style={{ padding: '1.5rem' }}>
+      <div className="p-6">
         {children(resetKey)}
       </div>
     </div>

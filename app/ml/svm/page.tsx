@@ -1,19 +1,17 @@
 'use client'
-import { useState } from 'react'
 import dynamic from 'next/dynamic'
 import Chapter from '@/components/ml/primitives/Chapter'
 import Scrolly from '@/components/scrolly/Scrolly'
 import Playground from '@/components/ml/primitives/Playground'
 import MathBlock from '@/components/ml/primitives/Math'
 import CodeDrawer from '@/components/ml/primitives/CodeDrawer'
-import SandboxPanel from '@/components/playground/SandboxPanel'
-import Slider from '@/components/playground/Slider'
-import Select from '@/components/playground/Select'
 
 const MaxMargin = dynamic(() => import('@/components/ml/svm/MaxMargin'), { ssr: false })
 const SoftMargin = dynamic(() => import('@/components/ml/svm/SoftMargin'), { ssr: false })
 const KernelTrick = dynamic(() => import('@/components/ml/svm/KernelTrick'), { ssr: false })
 const KernelLift3D = dynamic(() => import('@/components/r3f/KernelLift3D'), { ssr: false })
+const SVMMarginCompare = dynamic(() => import('@/components/ml/svm/SVMMarginCompare'), { ssr: false })
+const SVMSandbox = dynamic(() => import('@/components/ml/svm/SVMSandbox'), { ssr: false })
 
 const MAXMARGIN_CODE = `from sklearn.svm import SVC
 
@@ -85,61 +83,16 @@ const KERNEL_FRAMES = [
   </div>,
 ]
 
-function SVMSandbox() {
-  const [C, setC] = useState(1.0)
-  const [kernel, setKernel] = useState<'linear' | 'rbf' | 'poly'>('rbf')
-  const [gamma, setGamma] = useState(0.5)
-  const [degree, setDegree] = useState(3)
-
-  return (
-    <SandboxPanel
-      title="SVM — Parameter Sandbox"
-      controls={
-        <>
-          <Slider label="C (regularization)" min={0.1} max={10} step={0.1} value={C} onChange={setC} />
-          <Select
-            label="Kernel"
-            options={[
-              { value: 'linear', label: 'Linear' },
-              { value: 'rbf', label: 'RBF' },
-              { value: 'poly', label: 'Polynomial' },
-            ]}
-            value={kernel}
-            onChange={v => setKernel(v as 'linear' | 'rbf' | 'poly')}
-          />
-          {kernel !== 'linear' && (
-            <Slider label="Gamma" min={0.01} max={2} step={0.01} value={gamma} onChange={setGamma} />
-          )}
-          {kernel === 'poly' && (
-            <Slider label="Degree" min={2} max={6} step={1} value={degree} onChange={setDegree} />
-          )}
-        </>
-      }
-      viz={
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', lineHeight: 1.8 }}>
-          <div>kernel: <strong style={{ color: 'var(--ink)' }}>{kernel}</strong></div>
-          <div>C: <strong style={{ color: 'var(--ink)' }}>{C}</strong></div>
-          {kernel !== 'linear' && <div>gamma: <strong style={{ color: 'var(--ink)' }}>{gamma}</strong></div>}
-          {kernel === 'poly' && <div>degree: <strong style={{ color: 'var(--ink)' }}>{degree}</strong></div>}
-          <div style={{ marginTop: '1rem', color: 'var(--ink-soft)', fontSize: '0.85em' }}>
-            {C < 1 ? 'Wide margin, more misclassification allowed' : 'Narrow margin, fewer misclassifications'}
-          </div>
-        </div>
-      }
-    />
-  )
-}
-
 export default function SVMPage() {
   return (
     <Chapter title="Support Vector Machine" subtitle="Finding the boundary with the widest margin.">
 
       {/* ── Maximal Margin Classifier ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Maximal Margin Classifier
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           When data is linearly separable, choose the hyperplane that maximises the distance to the nearest points of each class.
         </p>
 
@@ -149,7 +102,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`\text{maximize} \; \frac{2}{\|\mathbf{w}\|}\; \text{ subject to } y_i(\mathbf{w}^\top x_i + b) \geq 1`}
           </MathBlock>
@@ -169,10 +122,10 @@ export default function SVMPage() {
 
       {/* ── Soft Margin SVM ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Soft Margin SVM
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           Relax the hard margin constraint to handle overlapping or non-separable classes — the regularisation parameter C trades margin width against training error.
         </p>
 
@@ -182,7 +135,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`\text{minimize} \; \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i}\xi_i \; \text{ subject to } y_i(\mathbf{w}^\top x_i + b) \geq 1 - \xi_i`}
           </MathBlock>
@@ -196,16 +149,23 @@ export default function SVMPage() {
         </Playground>
 
         <CodeDrawer label="sklearn — SVC soft margin" code={SOFTMARGIN_CODE} />
+
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">Compare:</strong> Same noisy dataset — drag the divider to see how C=1000 (near hard-margin) overfits outliers while C=0.1 finds a smoother, wider boundary.
+          </p>
+          <SVMMarginCompare />
+        </div>
       </section>
 
       <hr className="section-rule" />
 
       {/* ── Kernel Trick ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           The Kernel Trick
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           Replace the inner product with a kernel function to implicitly operate in a very high-dimensional feature space — enabling non-linear decision boundaries at no extra cost.
         </p>
 
@@ -215,7 +175,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`K(x, x') = \exp\!\left(-\gamma\|x - x'\|^2\right)`}
           </MathBlock>
@@ -231,9 +191,9 @@ export default function SVMPage() {
           {reset => <KernelTrick key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2rem' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>
-            <strong style={{ color: 'var(--ink)' }}>3D view:</strong> Inner circle (orange) and outer ring (blue) are not linearly separable in 2D. Lifting each point by x²+y² maps them to a space where a flat plane separates the classes. Drag to orbit.
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">3D view:</strong> Inner circle (orange) and outer ring (blue) are not linearly separable in 2D. Lifting each point by x²+y² maps them to a space where a flat plane separates the classes. Drag to orbit.
           </p>
           <KernelLift3D />
         </div>

@@ -33,29 +33,25 @@ export function KernelEditor({ kernel, onChange }: KernelEditorProps) {
   };
 
   return (
-    <div className="bg-[#F9F8F6] border border-slate-200 p-8 rounded-sm flex flex-col items-center shadow-sm w-full relative overflow-hidden">
-      {/* Texture Overlay */}
-      <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none grayscale"
-           style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
-
-      <div className="mb-8 w-full relative z-10">
-        <label className="block text-[9px] font-sans font-bold uppercase tracking-[0.2em] text-slate-400 mb-3">Operator Preset</label>
+    <div className="flex w-full flex-col items-center rounded-lg border border-rule bg-surface p-6 md:p-8">
+      <div className="mb-8 w-full">
+        <label className="mb-3 block font-sans text-[13px] font-medium text-ink-soft">Operator preset</label>
         <div className="relative">
           <select
             value={preset}
             onChange={handlePresetChange}
-            className="w-full p-3 pr-10 border border-slate-200 rounded-sm bg-white text-slate-900 font-sans font-bold text-[10px] uppercase tracking-[0.2em] appearance-none focus:outline-none focus:ring-1 focus:ring-indigo-900 transition-all shadow-sm"
+            className="w-full appearance-none rounded-md border border-rule bg-surface p-3 pr-10 font-sans text-sm font-medium text-ink shadow-[var(--shadow-sm)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             <option value="Custom">Custom Operator</option>
             {Object.keys(KERNELS).map((name) => (
               <option key={name} value={name}>{name}</option>
             ))}
           </select>
-          <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400" />
+          <ChevronDown size={14} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-faint" />
         </div>
       </div>
 
-      <div className="relative z-10 inline-block bg-white p-2 rounded-sm shadow-sm border border-slate-100">
+      <div className="inline-block rounded-md border border-rule bg-surface-2 p-2">
         <div className="flex flex-col gap-2">
           {kernel.map((row, r) => (
             <div key={r} className="flex gap-2">
@@ -66,14 +62,14 @@ export function KernelEditor({ kernel, onChange }: KernelEditorProps) {
                   step="any"
                   value={Number(cell.toFixed(4))}
                   onChange={(e) => handleCellChange(r, c, e.target.value)}
-                  className="w-14 h-14 md:w-16 md:h-14 text-center rounded-sm bg-[#FDFCFB] text-slate-900 font-mono font-bold text-xs focus:outline-none focus:ring-1 focus:ring-indigo-900 transition-all border border-slate-100 hover:border-slate-300"
+                  className="h-14 w-14 rounded-sm border border-rule bg-surface text-center font-mono text-xs font-medium text-ink transition-colors hover:border-rule-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent md:w-16"
                 />
               ))}
             </div>
           ))}
         </div>
       </div>
-      <p className="relative z-10 mt-6 text-[9px] font-sans font-bold text-slate-300 uppercase tracking-widest italic">Linear Transformation Grid</p>
+      <p className="caption mt-5">Editable linear transformation grid.</p>
     </div>
   );
 }

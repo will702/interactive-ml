@@ -35,7 +35,7 @@ export function ThreeScene({ rx, ry, rz, tx, ty, tz }: ThreeSceneProps) {
   const camPosWorld = tVec.clone().negate().applyMatrix4(rotMatrixInv);
 
   return (
-    <div className="w-full h-full min-h-0 bg-background rounded-sm overflow-hidden relative border border-slate-100 shadow-inner">
+    <div className="relative h-full min-h-0 w-full overflow-hidden rounded-lg border border-rule bg-paper-warm">
       <Canvas camera={{ position: [5, 5, 5], fov: 45 }} gl={{ alpha: true }}>
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} intensity={1} />
@@ -58,8 +58,8 @@ export function ThreeScene({ rx, ry, rz, tx, ty, tz }: ThreeSceneProps) {
 
         <OrbitControls makeDefault />
       </Canvas>
-      <p className="absolute bottom-4 left-0 right-0 text-center text-[10px] font-sans font-bold text-slate-300 uppercase tracking-widest pointer-events-none italic">
-        Fig. 3.A — Volumetric Cartesian Projection
+      <p className="caption pointer-events-none absolute bottom-4 left-0 right-0 text-center">
+        Camera pose in world space
       </p>
     </div>
   );

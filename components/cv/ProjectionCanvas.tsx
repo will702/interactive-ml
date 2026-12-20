@@ -79,10 +79,10 @@ export function ProjectionCanvas({
         ref={canvasRef}
         width={width}
         height={height}
-        className="max-w-full h-auto rounded-sm shadow-inner border border-slate-100 bg-[#FDFCFB]"
+        className="h-auto max-w-full rounded-md border border-rule bg-paper"
       />
-      <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] mt-6 text-slate-300 group-hover:text-indigo-900/40 transition-colors">
-        Fig 3.B — Projective Manifold (Image Plane)
+      <p className="caption mt-5">
+        Image-plane projection
       </p>
     </div>
   );

@@ -9,38 +9,17 @@ interface SandboxPanelProps {
 
 export default function SandboxPanel({ title = 'Try it yourself', controls, viz }: SandboxPanelProps) {
   return (
-    <div style={{
-      border: '1px solid var(--rule)',
-      borderRadius: 'var(--radius)',
-      overflow: 'hidden',
-      margin: '2rem 0',
-    }}>
+    <div className="my-8 overflow-hidden rounded-md border border-rule">
       {title && (
-        <div style={{
-          padding: '0.6rem 1rem',
-          borderBottom: '1px solid var(--rule)',
-          fontFamily: 'var(--font-display)',
-          fontSize: 'var(--step--1)',
-          color: 'var(--ink-soft)',
-        }}>
+        <div className="border-b border-rule px-4 py-2.5 font-serif text-[length:var(--step--1)] text-ink-soft">
           {title}
         </div>
       )}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(180px, 240px) 1fr',
-        minHeight: 280,
-      }}>
-        <div style={{
-          borderRight: '1px solid var(--rule)',
-          padding: '1rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1rem',
-        }}>
+      <div className="grid min-h-[280px] [grid-template-columns:minmax(180px,240px)_1fr]">
+        <div className="flex flex-col gap-4 border-r border-rule p-4">
           {controls}
         </div>
-        <div style={{ padding: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="flex items-center justify-center p-4">
           {viz}
         </div>
       </div>

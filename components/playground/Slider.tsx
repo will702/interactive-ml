@@ -11,10 +11,10 @@ interface SliderProps {
 
 export default function Slider({ label, min, max, step, value, onChange }: SliderProps) {
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', fontSize: 'var(--step--1)', fontFamily: 'var(--font-body)', color: 'var(--ink-soft)' }}>
-      <span style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <label className="flex flex-col gap-1 font-sans text-[length:var(--step--1)] text-ink-soft">
+      <span className="flex justify-between">
         <span>{label}</span>
-        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{value}</span>
+        <span className="font-mono text-ink">{value}</span>
       </span>
       <input
         type="range"
@@ -23,7 +23,7 @@ export default function Slider({ label, min, max, step, value, onChange }: Slide
         step={step}
         value={value}
         onChange={e => onChange(Number(e.target.value))}
-        style={{ width: '100%', accentColor: 'var(--accent)' }}
+        className="w-full accent-accent"
       />
     </label>
   );

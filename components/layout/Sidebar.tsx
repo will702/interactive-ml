@@ -1,137 +1,99 @@
 'use client';
 
 import Link from 'next/link';
-import { Home, Search, Camera, Globe, Layers, BookOpen, TreePine, Box, CircleDot, Maximize2 } from 'lucide-react';
+import { Home, Search, Camera, Globe, Layers, TreePine, Box, CircleDot, Maximize2, type LucideIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
-const cvLinks = [
-  { href: '/cv/filtering', label: 'Image Filtering', icon: Search, vol: 'I' },
-  { href: '/cv/features', label: 'Feature Points', icon: Layers, vol: 'II' },
-  { href: '/cv/camera-model', label: 'Camera Model', icon: Camera, vol: 'III' },
-  { href: '/cv/epipolar', label: 'Epipolar Geometry', icon: Globe, vol: 'IV' },
+type NavItem = { href: string; label: string; icon: LucideIcon };
+
+const cvLinks: NavItem[] = [
+  { href: '/cv/filtering', label: 'Image Filtering', icon: Search },
+  { href: '/cv/features', label: 'Feature Points', icon: Layers },
+  { href: '/cv/camera-model', label: 'Camera Model', icon: Camera },
+  { href: '/cv/epipolar', label: 'Epipolar Geometry', icon: Globe },
 ];
 
-const mlLinks = [
-  { href: '/ml/trees', label: 'Decision Trees', icon: TreePine, vol: 'I' },
-  { href: '/ml/svm', label: 'SVM', icon: Box, vol: 'II' },
-  { href: '/ml/clustering', label: 'Clustering', icon: CircleDot, vol: 'III' },
-  { href: '/ml/dimred', label: 'Dim. Reduction', icon: Maximize2, vol: 'IV' },
+const mlLinks: NavItem[] = [
+  { href: '/ml/trees', label: 'Decision Trees', icon: TreePine },
+  { href: '/ml/svm', label: 'SVM', icon: Box },
+  { href: '/ml/clustering', label: 'Clustering', icon: CircleDot },
+  { href: '/ml/dimred', label: 'Dim. Reduction', icon: Maximize2 },
 ];
+
+function NavLink({ item, active }: { item: NavItem; active: boolean }) {
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? 'page' : undefined}
+      className={`group/link relative flex items-center gap-3 rounded-md py-2 pl-3.5 pr-3 font-sans text-sm transition-colors duration-150 ${
+        active
+          ? 'bg-surface text-ink font-medium shadow-[var(--shadow-sm)] ring-1 ring-rule'
+          : 'text-ink-soft hover:bg-surface-2 hover:text-ink'
+      }`}
+    >
+      <span
+        className={`absolute left-0 top-1/2 w-[3px] -translate-y-1/2 rounded-full bg-accent transition-all duration-200 ${
+          active ? 'h-5 opacity-100' : 'h-2 opacity-0 group-hover/link:h-3.5 group-hover/link:opacity-40'
+        }`}
+      />
+      <Icon
+        size={16}
+        strokeWidth={1.75}
+        className={`shrink-0 transition-colors ${active ? 'text-accent' : 'text-ink-faint group-hover/link:text-ink-soft'}`}
+      />
+      <span className="truncate">{item.label}</span>
+    </Link>
+  );
+}
+
+function NavGroup({ label, items, pathname }: { label: string; items: NavItem[]; pathname: string }) {
+  return (
+    <div>
+      <span className="mb-2.5 block px-3.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
+        {label}
+      </span>
+      <div className="space-y-0.5">
+        {items.map((item) => (
+          <NavLink key={item.href} item={item} active={pathname === item.href} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden md:flex w-72 bg-paper-warm border-r border-rule flex-col h-full shrink-0 relative overflow-hidden">
-
-      <div className="relative z-10 p-8 pt-12 border-b border-rule">
+    <aside className="hidden h-full w-[var(--sidebar-w)] shrink-0 flex-col border-r border-rule bg-paper-warm md:flex">
+      {/* Brand */}
+      <div className="border-b border-rule px-5 py-6">
         <Link href="/" className="group block">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-6 h-px bg-accent group-hover:w-10 transition-all duration-500" />
-            <span className="text-[10px] font-sans font-bold text-ink-soft tracking-[0.4em] uppercase">
+          <div className="mb-2.5 flex items-center gap-2">
+            <span className="h-px w-5 bg-accent transition-all duration-500 group-hover:w-8" />
+            <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ink-faint">
               Interactive Lab
             </span>
           </div>
-          <h1 className="text-2xl font-serif font-medium tracking-tight text-ink leading-none">
-            ML & CV <span className="italic">Series</span>
+          <h1 className="font-serif text-xl font-semibold leading-tight tracking-tight text-ink">
+            ML &amp; CV Series
           </h1>
         </Link>
       </div>
 
-      <nav className="relative z-10 flex-1 p-6 space-y-8 overflow-y-auto mt-4">
-        {/* Home */}
-        <div>
-          <Link
-            href="/"
-            className={`flex items-center justify-between px-3 py-3 group transition-all duration-300 rounded-sm ${
-              pathname === '/' ? 'bg-paper shadow-sm border border-rule' : 'hover:translate-x-1'
-            }`}
-          >
-            <div className="flex items-center gap-4">
-              <Home size={16} strokeWidth={1.5} className={`${pathname === '/' ? 'text-accent' : 'text-ink-soft/50 group-hover:text-ink-soft'} transition-colors`} />
-              <span className={`text-[13px] font-serif ${pathname === '/' ? 'text-accent font-medium' : 'text-ink-soft group-hover:text-ink'} transition-colors`}>
-                Introduction
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Computer Vision Section */}
-        <div>
-          <span className="text-[9px] font-sans font-bold text-ink-soft/40 uppercase tracking-[0.3em] ml-2 block mb-6">
-            Computer Vision
-          </span>
-          <div className="space-y-1">
-            {cvLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center justify-between px-3 py-3 group transition-all duration-300 rounded-sm ${
-                    isActive ? 'bg-paper shadow-sm border border-rule' : 'hover:translate-x-1'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <link.icon size={16} strokeWidth={1.5} className={`${isActive ? 'text-accent' : 'text-ink-soft/50 group-hover:text-ink-soft'} transition-colors`} />
-                    <span className={`text-[13px] font-serif ${isActive ? 'text-accent font-medium' : 'text-ink-soft group-hover:text-ink'} transition-colors`}>
-                      {link.label}
-                    </span>
-                  </div>
-                  {link.vol && (
-                    <span className={`text-[9px] font-sans font-bold transition-colors ${isActive ? 'text-accent/40' : 'text-ink-soft/30'}`}>
-                      {link.vol}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Machine Learning Section */}
-        <div>
-          <span className="text-[9px] font-sans font-bold text-ink-soft/40 uppercase tracking-[0.3em] ml-2 block mb-6">
-            Machine Learning
-          </span>
-          <div className="space-y-1">
-            {mlLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`flex items-center justify-between px-3 py-3 group transition-all duration-300 rounded-sm ${
-                    isActive ? 'bg-paper shadow-sm border border-rule' : 'hover:translate-x-1'
-                  }`}
-                >
-                  <div className="flex items-center gap-4">
-                    <link.icon size={16} strokeWidth={1.5} className={`${isActive ? 'text-accent' : 'text-ink-soft/50 group-hover:text-ink-soft'} transition-colors`} />
-                    <span className={`text-[13px] font-serif ${isActive ? 'text-accent font-medium' : 'text-ink-soft group-hover:text-ink'} transition-colors`}>
-                      {link.label}
-                    </span>
-                  </div>
-                  {link.vol && (
-                    <span className={`text-[9px] font-sans font-bold transition-colors ${isActive ? 'text-accent/40' : 'text-ink-soft/30'}`}>
-                      {link.vol}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+      {/* Nav */}
+      <nav className="flex-1 space-y-7 overflow-y-auto px-3 py-6">
+        <NavLink item={{ href: '/', label: 'Introduction', icon: Home }} active={pathname === '/'} />
+        <NavGroup label="Computer Vision" items={cvLinks} pathname={pathname} />
+        <NavGroup label="Machine Learning" items={mlLinks} pathname={pathname} />
       </nav>
 
-      <div className="relative z-10 p-8 border-t border-rule">
-        <div className="flex items-center gap-3 text-ink-soft/40 mb-4">
-          <BookOpen size={14} />
-          <span className="text-[9px] font-sans font-bold uppercase tracking-[0.2em]">Curated Series</span>
-        </div>
-        <div className="text-[9px] font-serif italic text-ink-soft leading-relaxed">
-          A physical exploration of vision & learning principles. <br />
-          Volume I — Edition 2026
-        </div>
+      {/* Footer */}
+      <div className="border-t border-rule px-5 py-4">
+        <p className="font-sans text-[11px] leading-relaxed text-ink-faint">
+          A study of vision &amp; learning principles. Volume I.
+        </p>
       </div>
     </aside>
   );

@@ -91,7 +91,7 @@ function SinglePanel({ projections, labels, offsetX, panelLabel, visible, datase
         x={PANEL_W / 2}
         y={PANEL_H_INNER + 14}
         textAnchor="middle"
-        fontSize={10}
+        fontSize={11}
         fontFamily="var(--font-display)"
         fill="var(--ink-soft)"
       >
@@ -104,7 +104,7 @@ function SinglePanel({ projections, labels, offsetX, panelLabel, visible, datase
           x={PANEL_W / 2}
           y={PANEL_H_INNER + 26}
           textAnchor="middle"
-          fontSize={8}
+          fontSize={11}
           fontFamily="var(--font-display)"
           fill="var(--ink-soft)"
         >

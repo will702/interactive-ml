@@ -58,60 +58,60 @@ export function HomographyDemo() {
             ]}
           />
 
-          <div className="bg-accent-soft border border-rule p-6 rounded-sm">
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-lg border border-rule bg-surface-2 p-6">
+            <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <ShieldCheck size={18} className="text-accent" />
-                <h4 className="font-sans font-medium text-ink uppercase tracking-wider text-[10px]">Solver Consensus</h4>
+                <h4 className="font-sans text-[13px] font-medium text-ink">Solver consensus</h4>
               </div>
               {inliers !== null && !isProcessing && (
-                <span className="bg-ink text-paper text-[10px] font-medium px-2 py-1 rounded-sm uppercase tracking-wider">Verified</span>
+                <span className="rounded border border-rule bg-surface px-2 py-1 text-[11px] font-medium text-ink-soft">Verified</span>
               )}
             </div>
 
             {isProcessing ? (
-              <div className="flex items-center gap-3 text-accent font-medium text-sm">
+              <div className="flex items-center gap-3 text-sm font-medium text-accent">
                 <Loader2 className="animate-spin" size={20} />
-                <span>Estimating homography matrix...</span>
+                <span>Estimating homography matrix…</span>
               </div>
             ) : inliers !== null ? (
               <div className="space-y-1">
-                <p className="text-ink text-lg font-bold leading-none">
-                  <span className="text-3xl font-bold">{inliers}</span> Inliers
+                <p className="text-lg font-medium leading-none text-ink">
+                  <span className="font-mono text-3xl font-semibold">{inliers}</span> inliers
                 </p>
-                <p className="text-ink-soft text-sm font-medium">Successfully matched points after outlier rejection.</p>
+                <p className="text-sm font-medium text-ink-soft">Matched points after outlier rejection.</p>
               </div>
             ) : (
-              <p className="text-ink-soft text-sm italic font-medium">Ready to compute perspective warp...</p>
+              <p className="text-sm font-medium text-ink-soft">Ready to compute the perspective warp.</p>
             )}
           </div>
         </div>
       </div>
 
       {error && (
-        <p className="text-accent text-[10px] font-sans font-medium bg-accent-soft p-4 border border-rule uppercase tracking-wider text-center">
+        <p className="rounded-md border border-rule bg-surface-2 p-4 text-center font-sans text-[13px] font-medium text-accent">
           {error}
         </p>
       )}
 
-      <div className="relative group">
-        <div className="relative rounded-sm overflow-hidden border border-rule aspect-video bg-paper-warm flex items-center justify-center">
+      <div className="group relative">
+        <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg border border-rule bg-paper-warm">
           {result ? (
             <Image src={result} alt="Warped Overlay" fill className="object-contain" unoptimized />
           ) : (
             <div className="flex flex-col items-center gap-4 text-ink-soft">
-              <Wand2 size={64} strokeWidth={1} className="opacity-20 animate-pulse" />
-              <p className="font-sans font-medium uppercase tracking-[0.2em] text-[10px]">Awaiting Warp</p>
+              <Wand2 size={64} strokeWidth={1} className="opacity-20" />
+              <p className="font-sans text-[13px] font-medium">Awaiting warp</p>
             </div>
           )}
 
           {isProcessing && (
-            <div className="absolute inset-0 bg-paper/70 backdrop-blur-md flex flex-col items-center justify-center gap-4">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-paper/70 backdrop-blur-md">
               <div className="relative">
-                <div className="w-20 h-20 border-4 border-accent/10 border-t-accent rounded-full animate-spin"></div>
-                <Wand2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-accent" size={24} />
+                <div className="h-20 w-20 animate-spin rounded-full border-4 border-accent/10 border-t-accent"></div>
+                <Wand2 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-accent" size={24} />
               </div>
-              <span className="text-ink font-medium uppercase tracking-wider text-[10px]">Solving RANSAC...</span>
+              <span className="text-[13px] font-medium text-ink">Solving RANSAC…</span>
             </div>
           )}
         </div>

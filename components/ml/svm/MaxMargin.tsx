@@ -327,6 +327,7 @@ function MaxMarginPlayground({ C: cProp }: { C?: number }) {
             onClick={() => setActiveLabel(0)}
             style={{
               padding: '0.2em 0.6em',
+              minHeight: '2.75rem',
               border: activeLabel === 0 ? '2px solid var(--accent)' : '1px solid var(--rule)',
               borderRadius: '4px',
               background: activeLabel === 0 ? 'var(--accent)' : 'transparent',
@@ -342,6 +343,7 @@ function MaxMarginPlayground({ C: cProp }: { C?: number }) {
             onClick={() => setActiveLabel(1)}
             style={{
               padding: '0.2em 0.6em',
+              minHeight: '2.75rem',
               border: activeLabel === 1 ? '2px solid var(--ink)' : '1px solid var(--rule)',
               borderRadius: '4px',
               background: activeLabel === 1 ? 'var(--ink)' : 'transparent',

@@ -108,10 +108,10 @@ export default function DimRedPage() {
 
       {/* ── PCA ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Principal Component Analysis
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           Find the orthogonal axes of maximum variance and project data onto the top k of them — compressing dimensions while retaining structure.
         </p>
 
@@ -121,7 +121,7 @@ export default function DimRedPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`\mathbf{z} = W^\top (\mathbf{x} - \bar{\mathbf{x}}),\quad W = [\mathbf{v}_1, \ldots, \mathbf{v}_k]`}
           </MathBlock>
@@ -134,15 +134,15 @@ export default function DimRedPage() {
           {reset => <PCA key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2rem' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>
-            <strong style={{ color: 'var(--ink)' }}>3D view:</strong> Three clusters in 3D space with principal component axes (red = PC1, blue = PC2, green = PC3). Drag to orbit and see how the axes align with the directions of maximum spread.
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">3D view:</strong> Three clusters in 3D space with principal component axes (red = PC1, blue = PC2, green = PC3). Drag to orbit and see how the axes align with the directions of maximum spread.
           </p>
           <PointCloud3D />
         </div>
 
-        <div style={{ marginTop: '2.5rem' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+        <div className="mt-10">
+          <h3 className="mb-2 font-serif text-[length:var(--step-1)] text-ink">
             3D ↔ 2D Linked View
           </h3>
           <LinkedPCAView />
@@ -155,10 +155,10 @@ export default function DimRedPage() {
 
       {/* ── LDA ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Linear Discriminant Analysis
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           A supervised alternative to PCA that finds projections maximising class separation — the ratio of between-class to within-class scatter.
         </p>
 
@@ -168,7 +168,7 @@ export default function DimRedPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`J(\mathbf{w}) = \frac{\mathbf{w}^\top S_B \mathbf{w}}{\mathbf{w}^\top S_W \mathbf{w}}`}
           </MathBlock>
@@ -188,10 +188,10 @@ export default function DimRedPage() {
 
       {/* ── t-SNE ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           t-SNE
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           A nonlinear method that preserves local neighborhood structure — excellent for revealing cluster geometry in 2D, but not suitable for preprocessing.
         </p>
 
@@ -201,7 +201,7 @@ export default function DimRedPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`q_{ij} = \frac{(1+\|y_i-y_j\|^2)^{-1}}{\sum_{k\neq l}(1+\|y_k-y_l\|^2)^{-1}}`}
           </MathBlock>
@@ -214,11 +214,11 @@ export default function DimRedPage() {
           {reset => <TSNE key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2.5rem' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+        <div className="mt-10">
+          <h3 className="mb-2 font-serif text-[length:var(--step-1)] text-ink">
             Animated t-SNE
           </h3>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '1rem', maxWidth: 'var(--measure)' }}>
+          <p className="mb-4 max-w-[var(--measure)] font-sans text-[length:var(--step--1)] text-ink-soft">
             Watch gradient descent in action — points start at random positions and form clusters as KL divergence falls.
           </p>
           <RunTSNE />
@@ -231,10 +231,10 @@ export default function DimRedPage() {
 
       {/* ── Comparison ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Choosing a Method
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           PCA, LDA, and t-SNE answer different questions — matching the method to the goal matters more than any single algorithm.
         </p>
 
@@ -244,40 +244,40 @@ export default function DimRedPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)' }}>
+        <div className="prose mt-10">
+          <table className="w-full border-collapse font-sans text-[length:var(--step--1)]">
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--rule)' }}>
-                <th style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: 'var(--ink-soft)' }}></th>
-                <th style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: 'var(--ink)' }}>PCA</th>
-                <th style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: 'var(--ink)' }}>LDA</th>
-                <th style={{ padding: '0.4rem 0.6rem', textAlign: 'left', color: 'var(--ink)' }}>t-SNE</th>
+              <tr className="border-b border-rule">
+                <th className="px-2.5 py-1.5 text-left text-ink-soft"></th>
+                <th className="px-2.5 py-1.5 text-left text-ink">PCA</th>
+                <th className="px-2.5 py-1.5 text-left text-ink">LDA</th>
+                <th className="px-2.5 py-1.5 text-left text-ink">t-SNE</th>
               </tr>
             </thead>
             <tbody>
-              <tr style={{ borderBottom: '1px solid var(--rule)' }}>
-                <td style={{ padding: '0.4rem 0.6rem', color: 'var(--ink-soft)', fontFamily: 'var(--font-display)' }}>Type</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Linear</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Linear</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Nonlinear</td>
+              <tr className="border-b border-rule">
+                <td className="px-2.5 py-1.5 font-serif text-ink-soft">Type</td>
+                <td className="px-2.5 py-1.5">Linear</td>
+                <td className="px-2.5 py-1.5">Linear</td>
+                <td className="px-2.5 py-1.5">Nonlinear</td>
               </tr>
-              <tr style={{ borderBottom: '1px solid var(--rule)' }}>
-                <td style={{ padding: '0.4rem 0.6rem', color: 'var(--ink-soft)', fontFamily: 'var(--font-display)' }}>Supervision</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Unsupervised</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Supervised</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Unsupervised</td>
+              <tr className="border-b border-rule">
+                <td className="px-2.5 py-1.5 font-serif text-ink-soft">Supervision</td>
+                <td className="px-2.5 py-1.5">Unsupervised</td>
+                <td className="px-2.5 py-1.5">Supervised</td>
+                <td className="px-2.5 py-1.5">Unsupervised</td>
               </tr>
-              <tr style={{ borderBottom: '1px solid var(--rule)' }}>
-                <td style={{ padding: '0.4rem 0.6rem', color: 'var(--ink-soft)', fontFamily: 'var(--font-display)' }}>Structure</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Global variance</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Class separation</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Local neighborhoods</td>
+              <tr className="border-b border-rule">
+                <td className="px-2.5 py-1.5 font-serif text-ink-soft">Structure</td>
+                <td className="px-2.5 py-1.5">Global variance</td>
+                <td className="px-2.5 py-1.5">Class separation</td>
+                <td className="px-2.5 py-1.5">Local neighborhoods</td>
               </tr>
               <tr>
-                <td style={{ padding: '0.4rem 0.6rem', color: 'var(--ink-soft)', fontFamily: 'var(--font-display)' }}>Use case</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Compression, preprocessing</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>Classification pipeline</td>
-                <td style={{ padding: '0.4rem 0.6rem' }}>2D/3D visualization</td>
+                <td className="px-2.5 py-1.5 font-serif text-ink-soft">Use case</td>
+                <td className="px-2.5 py-1.5">Compression, preprocessing</td>
+                <td className="px-2.5 py-1.5">Classification pipeline</td>
+                <td className="px-2.5 py-1.5">2D/3D visualization</td>
               </tr>
             </tbody>
           </table>
@@ -287,8 +287,8 @@ export default function DimRedPage() {
           {reset => <Comparison key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2.5rem' }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-1)', marginBottom: '0.5rem', color: 'var(--ink)' }}>
+        <div className="mt-10">
+          <h3 className="mb-2 font-serif text-[length:var(--step-1)] text-ink">
             PCA vs LDA — Drag to Compare
           </h3>
           <DimRedCompare />

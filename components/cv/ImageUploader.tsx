@@ -28,13 +28,13 @@ export function ImageUploader({ onImageUpload, currentImage, label = "Upload Ima
 
   return (
     <div className="flex flex-col items-start gap-2">
-      <label className="text-[9px] font-sans font-medium uppercase tracking-[0.2em] text-ink-soft">{label}</label>
+      <label className="font-sans text-sm font-medium text-ink-soft">{label}</label>
       <div className="flex gap-4 items-center">
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="px-4 py-2 bg-accent text-paper hover:opacity-90 rounded-sm text-[10px] font-sans font-medium uppercase tracking-wider transition-colors shadow-sm"
+          className="min-h-[44px] rounded-md bg-surface px-4 py-2.5 font-sans text-sm font-medium text-ink border border-rule-strong hover:bg-surface-2 active:scale-[0.98] transition-all shadow-[var(--shadow-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
-          Choose File
+          Choose file
         </button>
         <input
           type="file"
@@ -44,7 +44,7 @@ export function ImageUploader({ onImageUpload, currentImage, label = "Upload Ima
           className="hidden"
         />
         {currentImage && (
-          <div className="h-16 w-16 relative rounded-sm overflow-hidden border border-rule">
+          <div className="relative h-16 w-16 overflow-hidden rounded-md border border-rule">
             <Image src={currentImage} alt="Preview" fill className="object-cover" unoptimized />
           </div>
         )}

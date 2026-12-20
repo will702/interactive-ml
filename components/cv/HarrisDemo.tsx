@@ -56,15 +56,15 @@ export function HarrisDemo() {
           ]}
         />
         {error && (
-          <p className="text-accent text-[10px] font-sans font-medium bg-accent-soft p-4 border border-rule uppercase tracking-wider">
+          <p className="rounded-md border border-rule bg-surface-2 p-4 font-sans text-[13px] font-medium text-accent">
             {error}
           </p>
         )}
       </div>
 
-      <div className="lg:col-span-2 space-y-4">
-        <div className="relative group">
-          <div className="relative rounded-sm overflow-hidden border border-rule aspect-video bg-paper-warm shadow-sm flex items-center justify-center">
+      <div className="space-y-4 lg:col-span-2">
+        <div className="group relative">
+          <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg border border-rule bg-paper-warm">
             {result ? (
               <Image src={result} alt="Harris Corners" fill className="object-contain p-2" unoptimized />
             ) : (
@@ -74,17 +74,17 @@ export function HarrisDemo() {
                 ) : (
                   <Sparkles className="w-10 h-10 opacity-20" />
                 )}
-                <p className="text-[10px] font-sans font-medium uppercase tracking-wider">
-                  {isProcessing ? 'Detecting Corners...' : 'Ready for detection'}
+                <p className="font-sans text-[13px] font-medium">
+                  {isProcessing ? 'Detecting corners…' : 'Ready for detection'}
                 </p>
               </div>
             )}
 
             {isProcessing && (
-              <div className="absolute inset-0 bg-paper/60 backdrop-blur-[2px] flex items-center justify-center transition-opacity">
-                <div className="bg-paper px-6 py-3 rounded-sm shadow-sm border border-rule flex items-center gap-3">
-                  <Loader2 className="w-5 h-5 animate-spin text-accent" />
-                  <span className="font-medium text-ink text-sm">Analyzing gradients...</span>
+              <div className="absolute inset-0 flex items-center justify-center bg-paper/60 backdrop-blur-[2px] transition-opacity">
+                <div className="flex items-center gap-3 rounded-md border border-rule bg-surface px-6 py-3 shadow-[var(--shadow-sm)]">
+                  <Loader2 className="h-5 w-5 animate-spin text-accent" />
+                  <span className="text-sm font-medium text-ink">Analyzing gradients…</span>
                 </div>
               </div>
             )}
@@ -92,10 +92,10 @@ export function HarrisDemo() {
         </div>
 
         {cornerCount !== null && !isProcessing && (
-          <div className="flex items-center justify-center gap-3 py-3 px-6 bg-accent-soft rounded-sm border border-rule w-fit mx-auto">
+          <div className="mx-auto flex w-fit items-center gap-3 rounded-md border border-rule bg-surface-2 px-6 py-3">
             <Sparkles size={18} className="text-accent" />
-            <p className="font-medium text-ink tracking-tight text-sm">
-              Corners detected: <span className="text-xl ml-1 font-bold">{cornerCount}</span>
+            <p className="text-sm font-medium tracking-tight text-ink">
+              Corners detected: <span className="ml-1 font-mono text-xl font-semibold">{cornerCount}</span>
             </p>
           </div>
         )}

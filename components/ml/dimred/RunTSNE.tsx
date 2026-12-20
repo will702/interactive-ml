@@ -162,6 +162,7 @@ export default function RunTSNE({ perplexity = 15, maxIter = 150 }: Props) {
             fontFamily: 'var(--font-display)',
             fontSize: 'var(--step--1)',
             padding: '0.25rem 1rem',
+            minHeight: '2.75rem',
             borderRadius: 'var(--radius)',
             border: '1px solid var(--rule)',
             background: running ? 'var(--accent)' : 'var(--paper)',

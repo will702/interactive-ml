@@ -56,49 +56,49 @@ export function FeatureMatching() {
             ]}
           />
 
-          <div className="bg-accent-soft border border-rule p-6 rounded-sm">
-            <div className="flex items-center gap-3 mb-2">
+          <div className="rounded-lg border border-rule bg-surface-2 p-6">
+            <div className="mb-2 flex items-center gap-3">
               <Zap size={18} className="text-accent" />
-              <h4 className="font-sans font-medium text-ink uppercase tracking-wider text-[10px]">Matching Status</h4>
+              <h4 className="font-sans text-[13px] font-medium text-ink">Matching status</h4>
             </div>
             {isProcessing ? (
-              <div className="flex items-center gap-2 text-accent font-medium text-sm">
+              <div className="flex items-center gap-2 text-sm font-medium text-accent">
                 <Loader2 className="animate-spin" size={20} />
-                <span>Computing descriptors & matching...</span>
+                <span>Computing descriptors & matching…</span>
               </div>
             ) : matchCount !== null ? (
-              <p className="text-ink font-medium leading-relaxed text-sm">
-                Found <span className="text-2xl font-bold">{matchCount}</span> consistent feature correspondences across both images using the Hamming distance.
+              <p className="text-sm font-medium leading-relaxed text-ink">
+                Found <span className="font-mono text-2xl font-semibold">{matchCount}</span> consistent feature correspondences across both images using the Hamming distance.
               </p>
             ) : (
-              <p className="text-ink-soft text-sm italic font-medium">Ready to correlate features...</p>
+              <p className="text-sm font-medium text-ink-soft">Ready to correlate features.</p>
             )}
           </div>
         </div>
       </div>
 
       {error && (
-        <p className="text-accent text-[10px] font-sans font-medium bg-accent-soft p-4 border border-rule uppercase tracking-wider text-center">
+        <p className="rounded-md border border-rule bg-surface-2 p-4 text-center font-sans text-[13px] font-medium text-accent">
           {error}
         </p>
       )}
 
-      <div className="relative group">
-        <div className="relative rounded-sm overflow-hidden border border-rule bg-ink min-h-[400px] flex items-center justify-center">
+      <div className="group relative">
+        <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden rounded-lg border border-rule bg-ink">
           {result ? (
             <Image src={result} alt="Matches" fill className="object-contain" unoptimized />
           ) : (
             <div className="flex flex-col items-center gap-4 text-ink-soft">
               <LinkIcon size={64} strokeWidth={1} className="opacity-20" />
-              <p className="font-sans font-medium uppercase tracking-[0.2em] text-[10px]">Awaiting Correlation</p>
+              <p className="font-sans text-[13px] font-medium">Awaiting matches</p>
             </div>
           )}
 
           {isProcessing && (
-            <div className="absolute inset-0 bg-ink/60 backdrop-blur-sm flex items-center justify-center">
+            <div className="absolute inset-0 flex items-center justify-center bg-ink/60 backdrop-blur-sm">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-16 h-16 border-4 border-paper/20 border-t-paper rounded-full animate-spin"></div>
-                <span className="text-paper font-medium uppercase tracking-wider text-[10px]">Hamming Distance...</span>
+                <div className="h-16 w-16 animate-spin rounded-full border-4 border-paper/20 border-t-paper"></div>
+                <span className="text-[13px] font-medium text-paper">Hamming distance…</span>
               </div>
             </div>
           )}

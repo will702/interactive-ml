@@ -24,10 +24,10 @@ export function BottomNav() {
           <Link
             key={link.href}
             href={link.href}
-            className={`flex flex-col items-center gap-2 transition-all duration-300 ${isActive ? 'text-accent' : 'text-ink-soft hover:text-accent'}`}
+            className={`flex flex-col items-center gap-1.5 transition-all duration-300 min-w-[44px] min-h-[44px] justify-center ${isActive ? 'text-accent' : 'text-ink-soft hover:text-accent'}`}
           >
             <link.icon size={18} strokeWidth={1.5} />
-            <span className="text-[8px] font-sans font-bold uppercase tracking-[0.2em]">{link.label}</span>
+            <span className="text-[10px] font-sans font-bold uppercase tracking-[0.1em]">{link.label}</span>
           </Link>
         );
       })}

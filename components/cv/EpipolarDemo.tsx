@@ -130,38 +130,38 @@ export function EpipolarDemo() {
         <button
           onClick={handleComputeF}
           disabled={isProcessing || !image1 || !image2}
-          className="group relative flex items-center gap-3 px-8 py-4 bg-accent hover:bg-accent/90 text-paper font-medium uppercase tracking-wider text-xs rounded transition-all shadow-sm active:scale-95 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          className="group relative flex min-h-[44px] items-center gap-3 rounded-md bg-accent px-8 py-3.5 text-xs font-medium uppercase tracking-[0.1em] text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           {isProcessing ? <Loader2 className="animate-spin" size={18} /> : <Calculator size={18} />}
-          {isProcessing ? 'Solving Geometry...' : 'Compute Fundamental Matrix'}
+          {isProcessing ? 'Solving geometry…' : 'Compute fundamental matrix'}
         </button>
-        {error && <p className="text-accent bg-accent-soft px-6 py-3 rounded border border-rule font-medium">{error}</p>}
+        {error && <p className="rounded-md border border-rule bg-accent-soft px-6 py-3 font-medium text-accent">{error}</p>}
         {inliers != null && (
-          <div className="flex items-center gap-2 px-4 py-2 bg-accent-soft text-ink rounded border border-rule text-xs font-medium uppercase tracking-wider">
-            RANSAC Inliers: {inliers}
+          <div className="flex items-center gap-2 rounded-md border border-rule bg-accent-soft px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-ink">
+            RANSAC inliers: {inliers}
           </div>
         )}
       </div>
 
       {fMatrix ? (
-        <div className="bg-paper-warm p-8 rounded border border-rule">
-          <div className="flex items-start gap-4 mb-8 bg-paper p-6 rounded border border-rule shadow-sm">
-            <div className="bg-accent-soft p-3 rounded text-accent">
+        <div className="rounded-lg border border-rule bg-paper-warm p-6 md:p-8">
+          <div className="mb-8 flex items-start gap-4 rounded-md border border-rule bg-surface p-6">
+            <div className="rounded-md bg-accent-soft p-3 text-accent">
               <Info size={24} />
             </div>
             <div>
-              <p className="font-medium text-ink text-lg tracking-tight">Interactive Constraint Check</p>
-              <p className="text-ink-soft leading-relaxed">
-                The Fundamental Matrix is now estimated. <span className="text-accent font-medium">Click on the left image</span> to project its corresponding epipolar line onto the right view.
+              <p className="text-lg font-medium tracking-tight text-ink">Interactive constraint check</p>
+              <p className="leading-relaxed text-ink-soft">
+                The fundamental matrix is now estimated. <span className="font-medium text-accent">Click on the left image</span> to project its corresponding epipolar line onto the right view.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col xl:flex-row gap-8 justify-center items-center">
+          <div className="flex flex-col items-center justify-center gap-8 xl:flex-row">
             {/* Image 1 */}
             <div className="flex flex-col items-center gap-3">
-              <span className="text-xs uppercase tracking-wider text-ink-soft font-medium">Projective Plane 1</span>
-              <div className="relative bg-ink rounded overflow-hidden border border-rule" style={{ width: DISPLAY_W, height: displayH }}>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft">Left view</span>
+              <div className="relative overflow-hidden rounded-md border border-rule bg-ink" style={{ width: DISPLAY_W, height: displayH }}>
                 <Image src={image1!} alt="Image 1" fill className="object-contain" unoptimized />
                 <canvas
                   ref={canvas1Ref}
@@ -179,8 +179,8 @@ export function EpipolarDemo() {
 
             {/* Image 2 */}
             <div className="flex flex-col items-center gap-3">
-              <span className="text-xs uppercase tracking-wider text-ink-soft font-medium">Projective Plane 2</span>
-              <div className="relative bg-ink rounded overflow-hidden border border-rule" style={{ width: DISPLAY_W, height: displayH }}>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-ink-soft">Right view</span>
+              <div className="relative overflow-hidden rounded-md border border-rule bg-ink" style={{ width: DISPLAY_W, height: displayH }}>
                 <Image src={image2!} alt="Image 2" fill className="object-contain" unoptimized />
                 <canvas
                   ref={canvas2Ref}
@@ -197,9 +197,9 @@ export function EpipolarDemo() {
           </div>
         </div>
       ) : (
-        <div className="w-full h-64 bg-paper-warm rounded border-2 border-dashed border-rule flex flex-col items-center justify-center gap-4 text-ink-soft">
+        <div className="flex h-64 w-full flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-rule bg-paper-warm text-ink-soft">
           <Calculator size={48} strokeWidth={1} className="opacity-20" />
-          <p className="font-medium uppercase tracking-wider text-xs">Awaiting Matrix Computation</p>
+          <p className="text-xs font-medium uppercase tracking-[0.1em]">Awaiting matrix computation</p>
         </div>
       )}
     </div>

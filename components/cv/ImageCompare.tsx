@@ -12,7 +12,7 @@ interface ImageCompareProps {
 
 export function ImageCompare({ image1, image2, alt1 = "Before", alt2 = "After" }: ImageCompareProps) {
   return (
-    <div className="rounded-sm overflow-hidden border border-rule bg-paper-warm">
+    <div className="overflow-hidden rounded-md border border-rule bg-paper-warm">
       <ReactCompareSlider
         itemOne={<ReactCompareSliderImage src={image1} alt={alt1} />}
         itemTwo={<ReactCompareSliderImage src={image2} alt={alt2} />}

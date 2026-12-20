@@ -41,9 +41,7 @@ export default function RootLayout({
       <body className="flex h-screen overflow-hidden bg-paper">
           <Sidebar />
           <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
-            <div className="px-6 md:px-12 py-8">
-              <PageTransition>{children}</PageTransition>
-            </div>
+            <PageTransition>{children}</PageTransition>
           </main>
           <BottomNav />
         </body>

@@ -34,45 +34,41 @@ export function ExtrinsicDemo() {
   return (
     <div className="space-y-4">
       {/* Dual simulation — full width, hero focus */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-sm overflow-hidden border border-slate-200 shadow-xl bg-white relative group w-full aspect-[4/3] md:aspect-[16/10] min-h-[360px]">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="group relative aspect-[4/3] min-h-[360px] w-full overflow-hidden rounded-lg border border-rule bg-paper-warm md:aspect-[16/10]">
            <ThreeScene rx={rx} ry={ry} rz={rz} tx={tx} ty={ty} tz={tz} />
-           <div className="absolute top-4 left-4 font-sans text-[8px] font-bold text-slate-300 uppercase tracking-widest pointer-events-none z-10">
-             Euclidean Space // View A
+           <div className="pointer-events-none absolute left-4 top-4 z-10 font-sans text-[13px] font-medium text-ink-soft">
+             World space
            </div>
         </div>
-        <div className="relative flex items-center justify-center bg-white rounded-sm border border-slate-200 p-4 sm:p-6 overflow-hidden shadow-xl w-full aspect-[4/3] md:aspect-[16/10] min-h-[360px]">
-          <div className="absolute inset-0 opacity-[0.03] pointer-events-none grayscale"
-               style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
+        <div className="group relative flex aspect-[4/3] min-h-[360px] w-full items-center justify-center overflow-hidden rounded-lg border border-rule bg-paper-warm p-4 sm:p-6 md:aspect-[16/10]">
           <ProjectionCanvas
             fx={fx} fy={fy} cx={cx} cy={cy}
             rx={rx} ry={ry} rz={rz} tx={tx} ty={ty} tz={tz}
           />
-          <div className="absolute top-4 left-4 font-sans text-[8px] font-bold text-slate-300 uppercase tracking-widest pointer-events-none z-10">
-             Image Plane // View B
+          <div className="pointer-events-none absolute left-4 top-4 z-10 font-sans text-[13px] font-medium text-ink-soft">
+             Image plane
            </div>
         </div>
       </div>
 
       {/* Controls — compact strip below */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
-        <div className="p-3 bg-white border border-slate-100 shadow-sm rounded-sm relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-[0.01] pointer-events-none grayscale"
-               style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
-          <h4 className="relative z-10 text-[8px] font-sans font-bold uppercase tracking-[0.2em] text-slate-400 mb-2">Translation Vector</h4>
-          <div className="relative z-10 flex justify-center p-1.5 bg-paper-warm border border-rule rounded-sm [&_.katex]:text-[0.5rem] [&_.katex-display]:my-0">
+      <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-lg border border-rule bg-surface p-4">
+          <h4 className="mb-3 font-sans text-[13px] font-medium text-ink-soft">Translation vector</h4>
+          <div className="flex justify-center rounded-md border border-rule bg-surface-2 p-1.5 [&_.katex]:text-[0.5rem] [&_.katex-display]:my-0">
             <MathExpr tex={extrinsicLatex} block />
           </div>
           <button
             onClick={() => setAutoOrbit(!autoOrbit)}
             aria-label={autoOrbit ? 'Pause auto-orbit' : 'Start auto-orbit'}
-            className={`w-full mt-3 min-h-9 px-3 py-2 rounded-sm font-sans font-medium uppercase tracking-wider text-[8px] leading-tight text-center flex items-center justify-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent
+            className={`mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-center font-sans text-sm font-medium leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent
               ${autoOrbit
-                ? 'bg-accent-soft text-accent border border-rule'
-                : 'bg-accent text-paper hover:bg-accent/90'}`}
+                ? 'border border-rule bg-surface-2 text-ink'
+                : 'bg-accent text-accent-ink hover:opacity-90'}`}
           >
             {autoOrbit ? <Pause size={12} /> : <Play size={12} />}
-            {autoOrbit ? 'Pause' : 'Auto-Orbit'}
+            {autoOrbit ? 'Pause' : 'Auto-orbit'}
             <Rotate3d size={12} className={autoOrbit ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -97,8 +93,8 @@ export function ExtrinsicDemo() {
         />
       </div>
 
-      <p className="text-[10px] text-center font-sans font-bold text-slate-300 uppercase tracking-widest pt-2">
-        Plate 3.2 — Spatial Rigid Body Transformation and Euclidean Projections
+      <p className="caption pt-2 text-center">
+        Rigid-body transformation and its image projection.
       </p>
     </div>
   );

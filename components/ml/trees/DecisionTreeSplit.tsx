@@ -260,6 +260,7 @@ export default function DecisionTreeSplit({ progress, dataset = 'blobs', maxDept
                 onClick={() => setActiveLabel(lbl)}
                 style={{
                   padding: '0.15rem 0.6rem',
+                  minHeight: '2.75rem',
                   borderRadius: 'var(--radius)',
                   border: activeLabel === lbl ? `2px solid ${classColor(lbl)}` : '2px solid var(--rule)',
                   background: activeLabel === lbl ? classColor(lbl) : 'transparent',
@@ -277,6 +278,7 @@ export default function DecisionTreeSplit({ progress, dataset = 'blobs', maxDept
               onClick={() => { setCustomPoints(null) }}
               style={{
                 padding: '0.15rem 0.6rem',
+                minHeight: '2.75rem',
                 borderRadius: 'var(--radius)',
                 border: '2px solid var(--rule)',
                 background: 'transparent',

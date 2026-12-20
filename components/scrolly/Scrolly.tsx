@@ -33,9 +33,9 @@ export default function Scrolly({ frames, scene, frameHeight = '80vh' }: Scrolly
   if (prefersReduced) {
     // Reduced motion: show all frames statically
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+      <div className="flex flex-col gap-8">
         {frames.map((frame, i) => (
-          <div key={i} style={{ padding: '1.5rem', background: 'var(--accent-soft)', borderRadius: 'var(--radius)' }}>
+          <div key={i} className="rounded-md bg-accent-soft p-6">
             {frame}
           </div>
         ))}
@@ -49,15 +49,15 @@ export default function Scrolly({ frames, scene, frameHeight = '80vh' }: Scrolly
   const frameIndex = Math.min(frames.length - 1, Math.floor(progress * frames.length))
 
   return (
-    <div ref={containerRef} style={{ height: totalHeight, position: 'relative' }}>
+    <div ref={containerRef} className="relative" style={{ height: totalHeight }}>
       {/* Sticky container */}
-      <div style={{ position: 'sticky', top: 'var(--nav-height)', height: 'calc(100vh - var(--nav-height))', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start', padding: '2rem 0' }}>
+      <div className="sticky top-[var(--nav-height)] grid h-[calc(100vh-var(--nav-height))] grid-cols-2 items-start gap-8 py-8">
         {/* Left: widget scene */}
-        <div style={{ position: 'sticky', top: 'var(--nav-height)', padding: '1rem 0' }}>
+        <div className="sticky top-[var(--nav-height)] py-4">
           {scene(progress)}
         </div>
         {/* Right: narrative frame */}
-        <div className="prose" style={{ paddingTop: '2rem' }}>
+        <div className="prose pt-8">
           {frames[frameIndex]}
         </div>
       </div>

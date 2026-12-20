@@ -159,18 +159,18 @@ function ClusterSandbox() {
               <Slider label="Min Samples" min={2} max={10} step={1} value={minSamples} onChange={setMinSamples} />
             </>
           )}
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', lineHeight: 1.6 }}>
+          <div className="font-mono text-[length:var(--step--2)] leading-[1.6] text-ink-soft">
             <div>Points: {points.length}</div>
             {clusterResult && <div>Clusters: {clusterCount}</div>}
             {clusterResult && algo === 'dbscan' && <div>Noise: {noiseCount}</div>}
           </div>
           <button
             onClick={() => setPoints([])}
-            style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.2rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer', color: 'var(--ink-soft)', alignSelf: 'flex-start' }}
+            className="cursor-pointer self-start rounded border border-rule px-2 py-1 font-mono text-[length:var(--step--2)] text-ink-soft transition-colors hover:border-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           >
             Clear canvas
           </button>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', opacity: 0.7 }}>
+          <div className="font-mono text-[length:var(--step--2)] text-ink-soft opacity-70">
             Paint points on the canvas, then adjust parameters to see how clustering changes in real time.
           </div>
         </>
@@ -202,7 +202,7 @@ function ClusterSandbox() {
                   fillOpacity={0.8}
                   stroke="var(--paper)"
                   strokeWidth={1.5}
-                  style={{ pointerEvents: 'none' }}
+                  className="pointer-events-none"
                 />
               )
             })}
@@ -226,18 +226,18 @@ function ClusterSandbox() {
                   fill={classColor(i)}
                   stroke="var(--ink)"
                   strokeWidth={1.5}
-                  style={{ pointerEvents: 'none' }}
+                  className="pointer-events-none"
                 />
               )
             })}
           </InteractiveScatter>
           {points.length < 2 && (
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'var(--ink-soft)', marginTop: '0.5rem', textAlign: 'center' }}>
+            <div className="mt-2 text-center font-mono text-[length:var(--step--2)] text-ink-soft">
               Paint points on the canvas to cluster them
             </div>
           )}
           {algo === 'kmeans' && points.length > 0 && points.length < k && (
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', color: 'oklch(0.55 0.18 25)', marginTop: '0.5rem', textAlign: 'center' }}>
+            <div className="mt-2 text-center font-mono text-[length:var(--step--2)] text-[oklch(0.55_0.18_25)]">
               Need at least {k} points for k={k}
             </div>
           )}
@@ -253,8 +253,8 @@ export default function ClusteringPage() {
 
       {/* ── K-Means ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>K-Means</h2>
-        <p className="prose" style={{ marginBottom: '2rem' }}>
+        <h2 className="prose mb-2">K-Means</h2>
+        <p className="prose mb-8">
           Lloyd&apos;s algorithm partitions n points into exactly k clusters by alternating between assigning each point to its nearest centroid and recomputing each centroid as the mean of its cluster. Convergence is guaranteed but the solution may be a local minimum.
         </p>
 
@@ -267,7 +267,7 @@ export default function ClusteringPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <h3>Within-Cluster Sum of Squares</h3>
           <MathBlock block>
             {String.raw`\mathcal{J} = \sum_{k=1}^{K}\sum_{x_i \in C_k} \|x_i - \mu_k\|^2`}
@@ -291,8 +291,8 @@ export default function ClusteringPage() {
 
       {/* ── Hierarchical ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Hierarchical Clustering</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">Hierarchical Clustering</h2>
+        <p className="prose mb-8 text-ink-soft">
           Agglomerative clustering builds a full merge hierarchy bottom-up. No k is required upfront — choose the number of clusters after the fact by cutting the dendrogram at a chosen height.
         </p>
 
@@ -305,7 +305,7 @@ export default function ClusteringPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <h3>Average Linkage Distance</h3>
           <MathBlock block>
             {String.raw`d_{\text{avg}}(A,B) = \frac{1}{|A||B|}\sum_{a\in A}\sum_{b\in B}\|a-b\|`}
@@ -328,8 +328,8 @@ export default function ClusteringPage() {
 
       {/* ── DBSCAN ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>DBSCAN</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">DBSCAN</h2>
+        <p className="prose mb-8 text-ink-soft">
           Density-Based Spatial Clustering of Applications with Noise discovers clusters of arbitrary shape and explicitly marks outliers — no k required, no assumption of convexity.
         </p>
 
@@ -342,7 +342,7 @@ export default function ClusteringPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <h3>ε-Neighborhood</h3>
           <MathBlock block>
             {String.raw`N_{\varepsilon}(p) = \{q \in D \mid \|p-q\| \leq \varepsilon\}`}
@@ -366,8 +366,8 @@ export default function ClusteringPage() {
 
       {/* ── K-Means vs DBSCAN comparison ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>K-Means vs DBSCAN</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">K-Means vs DBSCAN</h2>
+        <p className="prose mb-8 text-ink-soft">
           On non-convex data — like the two-moons dataset — K-Means imposes a linear partition (Voronoi cells), splitting each crescent in half. DBSCAN follows the actual density, recovering the correct crescent shapes. Drag the divider to compare.
         </p>
         <ClusterCompare />

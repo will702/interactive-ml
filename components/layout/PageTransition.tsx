@@ -20,7 +20,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
         animate="visible"
         exit="exit"
         transition={{ duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
-        style={{ flex: 1, minHeight: 0 }}
+        className="min-h-0 flex-1"
       >
         {children}
       </motion.div>

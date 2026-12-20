@@ -203,6 +203,7 @@ export default function SVMSandbox() {
             style={{
               flex: 1,
               padding: '0.25em 0',
+              minHeight: '2.75rem',
               border: activeLabel === 0 ? '2px solid var(--accent)' : '1px solid var(--rule)',
               borderRadius: '4px',
               background: activeLabel === 0 ? 'color-mix(in oklch, var(--accent) 15%, transparent)' : 'transparent',
@@ -219,6 +220,7 @@ export default function SVMSandbox() {
             style={{
               flex: 1,
               padding: '0.25em 0',
+              minHeight: '2.75rem',
               border: activeLabel === 1 ? '2px solid var(--ink)' : '1px solid var(--rule)',
               borderRadius: '4px',
               background: activeLabel === 1 ? 'color-mix(in oklch, var(--ink) 10%, transparent)' : 'transparent',

@@ -78,14 +78,14 @@ function Scatter2D({ projections, colors, width = 280, height = 240, explainedVa
         {/* Axis labels */}
         <text
           x={margin + inner_w / 2} y={height - 2}
-          textAnchor="middle" fontSize={9} fill="var(--ink-soft)"
+          textAnchor="middle" fontSize={11} fill="var(--ink-soft)"
           fontFamily="var(--font-display)"
         >
           PC1{explainedVariance ? ` (${(explainedVariance[0] * 100).toFixed(0)}%)` : ''}
         </text>
         <text
           x={8} y={margin + inner_h / 2}
-          textAnchor="middle" fontSize={9} fill="var(--ink-soft)"
+          textAnchor="middle" fontSize={11} fill="var(--ink-soft)"
           fontFamily="var(--font-display)"
           transform={`rotate(-90, 8, ${margin + inner_h / 2})`}
         >

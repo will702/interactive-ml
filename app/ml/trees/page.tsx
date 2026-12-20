@@ -204,8 +204,8 @@ export default function TreesPage() {
 
       {/* ── Decision Tree ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Decision Tree</h2>
-        <p className="prose" style={{ marginBottom: '2rem' }}>
+        <h2 className="prose mb-2">Decision Tree</h2>
+        <p className="prose mb-8">
           An iterative, top-down construction method that represents a hierarchy of decisions — each internal node tests one feature, and recursion continues until leaf nodes hold class predictions.
         </p>
 
@@ -218,7 +218,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <h3>Gini Impurity</h3>
           <MathBlock block>
             {String.raw`\text{Gini}(t) = 1 - \sum_{k=1}^{K} p_k^2`}
@@ -242,8 +242,8 @@ export default function TreesPage() {
 
       {/* ── BAGGING ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Bagging</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">Bagging</h2>
+        <p className="prose mb-8 text-ink-soft">
           Bootstrap Aggregating trains k classifiers on independent random subsamples and reduces variance by averaging their predictions.
         </p>
 
@@ -256,7 +256,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>{String.raw`\hat{y} = \text{mode}\{h_1(x), h_2(x), \ldots, h_k(x)\}`}</MathBlock>
           <p>
             Each <MathBlock>{'h_i'}</MathBlock> is trained on a bootstrap sample — N draws with replacement from the training set. Roughly 63% of the original points appear in each bag; the remaining 37% form the <em>out-of-bag (OOB)</em> set, a free internal validation estimate.
@@ -276,8 +276,8 @@ export default function TreesPage() {
 
       {/* ── ADABOOST ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>AdaBoost</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">AdaBoost</h2>
+        <p className="prose mb-8 text-ink-soft">
           Adaptive Boosting trains weak learners sequentially, re-weighting misclassified examples at each round so subsequent learners focus on hard cases.
         </p>
 
@@ -290,7 +290,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>{String.raw`H(x) = \text{sign}\left(\sum_{t=1}^{T} \alpha_t h_t(x)\right)`}</MathBlock>
           <p>
             Each round <MathBlock>{'t'}</MathBlock> trains a stump <MathBlock>{'h_t'}</MathBlock> on the current weight distribution. Its vote weight is <MathBlock>{String.raw`\alpha_t = \frac{1}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t}`}</MathBlock>, where <MathBlock>{String.raw`\varepsilon_t`}</MathBlock> is the weighted error. Weights are then updated: misclassified samples are multiplied by <MathBlock>{String.raw`e^{\alpha_t}`}</MathBlock>, correct ones by <MathBlock>{String.raw`e^{-\alpha_t}`}</MathBlock>.
@@ -310,8 +310,8 @@ export default function TreesPage() {
 
       {/* ── GRADIENT BOOSTING ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Gradient Boosting</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">Gradient Boosting</h2>
+        <p className="prose mb-8 text-ink-soft">
           Generalises boosting to any differentiable loss function by fitting each new tree to the negative gradient of the loss — the direction of steepest descent.
         </p>
 
@@ -324,7 +324,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>{String.raw`F_m(x) = F_{m-1}(x) + \eta \cdot h_m(x)`}</MathBlock>
           <p>
             At each stage <MathBlock>{'m'}</MathBlock>, the residuals <MathBlock>{String.raw`r_i = -\frac{\partial \mathcal{L}}{\partial F(x_i)}`}</MathBlock> are computed and a new weak learner <MathBlock>{'h_m'}</MathBlock> is fit to them. The learning rate <MathBlock>{String.raw`\eta`}</MathBlock> shrinks each step, trading convergence speed for better generalisation.
@@ -344,8 +344,8 @@ export default function TreesPage() {
 
       {/* ── RANDOM FOREST ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Random Forest</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">Random Forest</h2>
+        <p className="prose mb-8 text-ink-soft">
           Extends bagging with random feature subsampling at each split, de-correlating trees so their errors cancel more effectively.
         </p>
 
@@ -358,7 +358,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>{String.raw`\hat{y} = \frac{1}{k}\sum_{i=1}^{k} h_i(x),\quad m \approx \sqrt{p}`}</MathBlock>
           <p>
             At every split, only <MathBlock>{'m'}</MathBlock> features are considered — typically <MathBlock>{String.raw`m = \lfloor\sqrt{p}\rfloor`}</MathBlock> for classification. This forces diversity: even if one feature is strongly predictive, different trees may use different features, so their errors are less correlated.
@@ -372,17 +372,17 @@ export default function TreesPage() {
           {(reset) => <RandomForest key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2rem' }}>
+        <div className="mt-8">
           <NEstimatorsSlider />
         </div>
 
-        <div style={{ marginTop: '2rem' }}>
+        <div className="mt-8">
           <TreeVsForestCompare />
         </div>
 
-        <div style={{ marginTop: '2rem' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>
-            <strong style={{ color: 'var(--ink)' }}>3D view:</strong> Decision tree boundary as a stepped surface. Each column&apos;s height and color reflects its predicted class (blue = 1, orange = 0). The steps reveal the axis-aligned, piecewise structure of tree decisions. Drag to orbit.
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">3D view:</strong> Decision tree boundary as a stepped surface. Each column&apos;s height and color reflects its predicted class (blue = 1, orange = 0). The steps reveal the axis-aligned, piecewise structure of tree decisions. Drag to orbit.
           </p>
           <DecisionSurface3D />
         </div>
@@ -393,8 +393,8 @@ export default function TreesPage() {
 
       {/* ── STACKING ── */}
       <section>
-        <h2 className="prose" style={{ marginBottom: '0.5rem' }}>Stacking</h2>
-        <p className="prose" style={{ marginBottom: '2rem', color: 'var(--ink-soft)' }}>
+        <h2 className="prose mb-2">Stacking</h2>
+        <p className="prose mb-8 text-ink-soft">
           Stacked generalisation trains a meta-learner on the outputs of diverse base classifiers, learning which models to trust in which regions of the input space.
         </p>
 
@@ -407,7 +407,7 @@ export default function TreesPage() {
           )}
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>{String.raw`\hat{y} = g\bigl(h_1(x), h_2(x), \ldots, h_L(x)\bigr)`}</MathBlock>
           <p>
             Base learners <MathBlock>{String.raw`h_1,\ldots,h_L`}</MathBlock> are trained on the full (or split) training data. Their predictions form a new feature vector that is fed to the meta-learner <MathBlock>{'g'}</MathBlock>. To avoid leakage, base predictions for the meta-training set are ideally produced via cross-validation (out-of-fold predictions).

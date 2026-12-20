@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookMarked, Info, AlertCircle } from 'lucide-react';
+import { BookMarked, Info, AlertCircle, type LucideIcon } from 'lucide-react';
 
 interface Props {
   title: string;
@@ -7,28 +7,32 @@ interface Props {
   type?: 'tip' | 'info' | 'warning';
 }
 
+const accentVar: Record<NonNullable<Props['type']>, string> = {
+  tip: 'var(--accent)',
+  info: 'oklch(0.55 0.13 250)',
+  warning: 'oklch(0.55 0.16 25)',
+};
+
+const Icons: Record<NonNullable<Props['type']>, LucideIcon> = {
+  tip: BookMarked,
+  info: Info,
+  warning: AlertCircle,
+};
+
 export function Callout({ title, children, type = 'tip' }: Props) {
-  const styles = {
-    tip: 'bg-paper-warm border-t border-t-[#B45309] text-ink',
-    info: 'bg-[#F0F4F8] border-t border-t-[#3B82F6] text-ink',
-    warning: 'bg-[#FFF0F0] border-t border-t-rose-600 text-ink',
-  };
-
-  const Icons = {
-    tip: BookMarked,
-    info: Info,
-    warning: AlertCircle,
-  };
-
   const Icon = Icons[type];
+  const accent = accentVar[type];
 
   return (
-    <div className={`p-8 rounded-sm ${styles[type]} space-y-4 my-12 shadow-[0_4px_12px_rgba(0,0,0,0.02)] relative overflow-hidden`}>
-      <div className="flex items-center gap-3 font-sans font-bold uppercase tracking-[0.2em] text-[10px] opacity-60">
-        <Icon size={14} className="shrink-0" />
-        <span>Annotation // {title}</span>
+    <div
+      className="my-8 rounded-lg border border-rule bg-surface-2 p-5"
+      style={{ borderLeft: `3px solid ${accent}` }}
+    >
+      <div className="mb-2 flex items-center gap-2">
+        <Icon size={15} className="shrink-0" style={{ color: accent }} />
+        <span className="font-sans text-sm font-semibold text-ink">{title}</span>
       </div>
-      <div className="text-base leading-relaxed font-serif italic text-ink-soft">
+      <div className="font-sans text-[var(--step-0)] leading-relaxed text-ink-soft">
         {children}
       </div>
     </div>

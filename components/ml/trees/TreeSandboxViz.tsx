@@ -116,6 +116,7 @@ export default function TreeSandboxViz({ maxDepth, minSamples }: Props) {
               onClick={() => setActiveLabel(lbl)}
               style={{
                 padding: '0.15rem 0.6rem',
+                minHeight: '2.75rem',
                 borderRadius: 'var(--radius)',
                 border: activeLabel === lbl ? `2px solid ${classColor(lbl)}` : '2px solid var(--rule)',
                 background: activeLabel === lbl ? classColor(lbl) : 'transparent',
@@ -133,6 +134,7 @@ export default function TreeSandboxViz({ maxDepth, minSamples }: Props) {
             onClick={() => { setCustomPoints(BASE_IS); setTrainedPoints(BASE_IS) }}
             style={{
               padding: '0.15rem 0.6rem',
+              minHeight: '2.75rem',
               borderRadius: 'var(--radius)',
               border: '2px solid var(--rule)',
               background: 'transparent',

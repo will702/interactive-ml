@@ -1,153 +1,196 @@
 @import "tailwindcss";
 
 /* ============================================================
+   tokens.css — single source of truth (OKLCH)
+   Raw design tokens live here in :root.
+   The @theme block below mirrors the color/radius/shadow values
+   so Tailwind v4 can generate utilities (it requires static
+   values, so they are duplicated intentionally — keep in sync).
+   ============================================================ */
+:root {
+  /* ── Ink (text) ───────────────────────────────────────── */
+  --ink:         oklch(0.18 0.01 250);   /* primary text        */
+  --ink-soft:    oklch(0.40 0.01 250);   /* secondary text      */
+  --ink-faint:   oklch(0.55 0.01 250);   /* meta / captions     */
+
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --paper:       oklch(0.99 0 0);        /* app background      */
+  --paper-warm:  oklch(0.975 0.006 80);  /* warm panel ground   */
+  --surface:     oklch(1 0 0);           /* card                */
+  --surface-2:   oklch(0.975 0.004 250); /* muted / inset       */
+
+  /* ── Lines ────────────────────────────────────────────── */
+  --rule:        oklch(0.92 0.005 250);  /* hairline divider    */
+  --rule-strong: oklch(0.85 0.006 250);  /* emphasized border   */
+
+  /* ── Accent ───────────────────────────────────────────── */
+  --accent:      oklch(0.55 0.18 25);    /* brand accent (rust) */
+  --accent-soft: oklch(0.95 0.03 25);    /* accent tint ground  */
+  --accent-ink:  oklch(0.99 0 0);        /* text on accent      */
+
+  /* ── Typographic scale (fluid) ────────────────────────── */
+  --step--1: clamp(0.9375rem, 0.90rem + 0.15vw, 1.0625rem);
+  --step-0:  clamp(1.0625rem, 1.00rem + 0.35vw, 1.25rem);
+  --step-1:  clamp(1.25rem, 1.18rem + 0.34vw, 1.50rem);
+  --step-2:  clamp(1.56rem, 1.45rem + 0.55vw, 2.00rem);
+  --step-3:  clamp(1.95rem, 1.78rem + 0.86vw, 2.66rem);
+  --step-4:  clamp(2.44rem, 2.18rem + 1.31vw, 3.55rem);
+
+  /* ── Spacing scale (4 / 8px rhythm) ───────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+
+  /* ── Radius scale ─────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius:      8px;
+  --radius-lg:   14px;
+  --radius-pill: 999px;
+
+  /* ── Shadow scale (tinted, low blur) ──────────────────── */
+  --shadow-sm: 0 1px 2px oklch(0.18 0.01 250 / 0.05);
+  --shadow:    0 2px 8px oklch(0.18 0.01 250 / 0.06);
+  --shadow-lg: 0 8px 24px oklch(0.18 0.01 250 / 0.08);
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --measure:      68ch;
+  --content-max:  52rem;
+  --sidebar-w:    17rem;
+  --nav-height:   52px;
+
+  /* ── Z-index scale ────────────────────────────────────── */
+  --z-base:    0;
+  --z-sticky:  10;
+  --z-nav:     20;
+  --z-overlay: 40;
+  --z-modal:   60;
+
+  /* ── Animation timing ─────────────────────────────────── */
+  --anim-slow: 600ms;
+  --anim-fast: 200ms;
+}
+
+/* ============================================================
    @theme — Tailwind v4 utility bridge
-   Maps design tokens → Tailwind utility classes:
-     text-ink, bg-paper, border-rule, text-accent, etc.
-     font-sans (body), font-mono, font-serif (display)
+   Generates: text-ink / bg-paper / border-rule / text-accent /
+   bg-surface / text-ink-faint / shadow-card / rounded-lg …
+   Values mirror :root (Tailwind requires static values here).
    ============================================================ */
 @theme {
-  /* Colors — duplicated from :root (Tailwind v4 @theme requires static values) */
   --color-ink:          oklch(0.18 0.01 250);
   --color-ink-soft:     oklch(0.40 0.01 250);
+  --color-ink-faint:    oklch(0.55 0.01 250);
   --color-paper:        oklch(0.99 0 0);
-  --color-paper-warm:   oklch(0.97 0.005 80);
+  --color-paper-warm:   oklch(0.975 0.006 80);
+  --color-surface:      oklch(1 0 0);
+  --color-surface-2:    oklch(0.975 0.004 250);
   --color-rule:         oklch(0.92 0.005 250);
+  --color-rule-strong:  oklch(0.85 0.006 250);
   --color-accent:       oklch(0.55 0.18 25);
-  --color-accent-soft:  oklch(0.92 0.05 25);
+  --color-accent-soft:  oklch(0.95 0.03 25);
+  --color-accent-ink:   oklch(0.99 0 0);
 
-  /* Fonts — Next.js injects these as CSS vars at runtime; var() is allowed here */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-card:    0 2px 8px oklch(0.18 0.01 250 / 0.06);
+  --shadow-card-lg: 0 8px 24px oklch(0.18 0.01 250 / 0.08);
+
+  /* Fonts — Next.js injects these as CSS vars at runtime. */
   --font-sans:   var(--font-body);
   --font-mono:   var(--font-code);
   --font-serif:  var(--font-display);
 }
 
 /* ============================================================
-   reset.css — box-sizing, margin/padding resets
+   base layer — reset + element defaults
+   Wrapped in @layer base so Tailwind utilities (text-ink-soft …)
+   always win over element selectors. This is what keeps the nav
+   links from inheriting the accent color.
    ============================================================ */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 100%; -webkit-text-size-adjust: 100%; }
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-img, svg { display: block; max-width: 100%; }
-a { color: var(--accent); text-underline-offset: 3px; }
-button { cursor: pointer; font: inherit; }
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans text-[length:var(--step-0)] leading-[1.7];
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; max-width: 100%; }
+  button { cursor: pointer; font: inherit; }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
 
-/* ============================================================
-   tokens.css — OKLCH CSS custom properties, fluid type scale
-   ============================================================ */
-:root {
-  --ink:         oklch(0.18 0.01 250);
-  --ink-soft:    oklch(0.40 0.01 250);
-  --paper:       oklch(0.99 0 0);
-  --rule:        oklch(0.92 0.005 250);
-  --accent:      oklch(0.55 0.18 25);
-  --accent-soft: oklch(0.92 0.05 25);
-  --measure:     68ch;
-
-  --step--1: clamp(0.85rem, 0.83rem + 0.10vw, 0.95rem);
-  --step-0:  clamp(1.00rem, 0.96rem + 0.20vw, 1.13rem);
-  --step-1:  clamp(1.25rem, 1.18rem + 0.34vw, 1.50rem);
-  --step-2:  clamp(1.56rem, 1.45rem + 0.55vw, 2.00rem);
-  --step-3:  clamp(1.95rem, 1.78rem + 0.86vw, 2.66rem);
-  --step-4:  clamp(2.44rem, 2.18rem + 1.31vw, 3.55rem);
-
-  --radius-sm: 4px;
-  --radius:    8px;
-  --z-sticky:  10;
-  --z-nav:     20;
-  --nav-height: 52px;
-
-  /* Animation timing */
-  --anim-slow: 600ms;
-  --anim-fast: 200ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 /* ============================================================
-   prose.css — body typography / reading rhythm
+   components layer — semantic classes expressed via @apply
+   Headings: serif (non-italic by default). Body / UI: sans.
    ============================================================ */
-.prose {
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.75;
-  max-width: var(--measure);
-  color: var(--ink);
-}
-.prose p + p { margin-top: 1.2em; }
-.prose h2 {
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  font-weight: 600;
-  line-height: 1.15;
-  margin-top: 3rem;
-  margin-bottom: 0.75rem;
-  color: var(--ink);
-}
-.prose h3 {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 500;
-  margin-top: 2rem;
-  margin-bottom: 0.5rem;
-}
-.prose .katex-block { margin: 1.5rem 0; overflow-x: auto; }
-.prose .katex { font-size: 1.05em; }
-.prose code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background: var(--rule);
-  padding: 0.1em 0.35em;
-  border-radius: var(--radius-sm);
-}
-.section-rule {
-  border: none;
-  border-top: 1px solid var(--rule);
-  margin: 4rem 0;
-}
+@layer components {
+  .prose {
+    @apply font-sans text-ink text-[length:var(--step-0)] leading-[1.75] max-w-[var(--measure)];
+  }
+  .prose p + p { @apply mt-[1.2em]; }
+  /* content links carry the accent; bare <a> (nav) keep their own color */
+  .prose a { @apply text-accent underline-offset-[3px]; }
+  .prose h2 {
+    @apply font-serif text-[length:var(--step-3)] font-semibold leading-[1.15] tracking-[-0.01em] mt-12 mb-3 text-ink;
+  }
+  .prose h3 {
+    @apply font-serif text-[length:var(--step-2)] font-semibold tracking-[-0.01em] mt-8 mb-2;
+  }
+  .prose strong { @apply font-semibold; }
+  .prose em { @apply italic; }
+  .prose .katex-block { @apply my-6 overflow-x-auto; }
+  .prose .katex { @apply text-[1.05em]; }
+  .prose code {
+    @apply font-mono text-[0.875em] bg-surface-2 rounded-sm px-[0.35em] py-[0.1em];
+  }
+  .section-rule {
+    @apply border-0 border-t border-rule my-16;
+  }
 
-/* ============================================================
-   CV utilities
-   ============================================================ */
+  /* Reading column — single tokenized content container */
+  .content-column {
+    @apply max-w-[var(--content-max)] mx-auto px-6;
+  }
 
-/* Glass — frosted backdrop card */
-.glass {
-  background: oklch(0.99 0 0 / 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid oklch(0.92 0.005 250 / 0.5);
-  border-radius: var(--radius);
-}
+  /* Caption — one quiet style for figures / equations / plates */
+  .caption {
+    @apply font-sans text-[length:var(--step--1)] text-ink-faint leading-normal;
+  }
 
-/* Matrix cell — monospace grid cell */
-.matrix-cell {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--rule);
-  padding: 0.25em 0.5em;
-  border-radius: var(--radius-sm);
-  background: var(--paper);
+  /* Glass — frosted backdrop card */
+  .glass {
+    @apply rounded-md backdrop-blur-md;
+    background: oklch(0.99 0 0 / 0.7);
+    border: 1px solid oklch(0.92 0.005 250 / 0.5);
+  }
+
+  /* Matrix cell — monospace grid cell */
+  .matrix-cell {
+    @apply font-mono text-[length:var(--step--1)] flex items-center justify-center border border-rule rounded-sm bg-paper px-[0.5em] py-[0.25em];
+  }
 }

@@ -89,10 +89,10 @@ export default function SVMPage() {
 
       {/* ── Maximal Margin Classifier ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Maximal Margin Classifier
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           When data is linearly separable, choose the hyperplane that maximises the distance to the nearest points of each class.
         </p>
 
@@ -102,7 +102,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`\text{maximize} \; \frac{2}{\|\mathbf{w}\|}\; \text{ subject to } y_i(\mathbf{w}^\top x_i + b) \geq 1`}
           </MathBlock>
@@ -122,10 +122,10 @@ export default function SVMPage() {
 
       {/* ── Soft Margin SVM ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           Soft Margin SVM
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           Relax the hard margin constraint to handle overlapping or non-separable classes — the regularisation parameter C trades margin width against training error.
         </p>
 
@@ -135,7 +135,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`\text{minimize} \; \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i}\xi_i \; \text{ subject to } y_i(\mathbf{w}^\top x_i + b) \geq 1 - \xi_i`}
           </MathBlock>
@@ -150,9 +150,9 @@ export default function SVMPage() {
 
         <CodeDrawer label="sklearn — SVC soft margin" code={SOFTMARGIN_CODE} />
 
-        <div style={{ marginTop: '2rem' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>
-            <strong style={{ color: 'var(--ink)' }}>Compare:</strong> Same noisy dataset — drag the divider to see how C=1000 (near hard-margin) overfits outliers while C=0.1 finds a smoother, wider boundary.
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">Compare:</strong> Same noisy dataset — drag the divider to see how C=1000 (near hard-margin) overfits outliers while C=0.1 finds a smoother, wider boundary.
           </p>
           <SVMMarginCompare />
         </div>
@@ -162,10 +162,10 @@ export default function SVMPage() {
 
       {/* ── Kernel Trick ── */}
       <section>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--step-3)', lineHeight: 1.15, marginBottom: '0.4em', color: 'var(--ink)' }}>
+        <h2 className="mb-[0.4em] font-serif text-[length:var(--step-3)] leading-[1.15] text-ink">
           The Kernel Trick
         </h2>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step-0)', color: 'var(--ink-soft)', marginBottom: '1.5rem', maxWidth: 'var(--measure)' }}>
+        <p className="mb-6 max-w-[var(--measure)] font-sans text-[length:var(--step-0)] text-ink-soft">
           Replace the inner product with a kernel function to implicitly operate in a very high-dimensional feature space — enabling non-linear decision boundaries at no extra cost.
         </p>
 
@@ -175,7 +175,7 @@ export default function SVMPage() {
           frameHeight="60vh"
         />
 
-        <div className="prose" style={{ marginTop: '2.5rem' }}>
+        <div className="prose mt-10">
           <MathBlock block>
             {String.raw`K(x, x') = \exp\!\left(-\gamma\|x - x'\|^2\right)`}
           </MathBlock>
@@ -191,9 +191,9 @@ export default function SVMPage() {
           {reset => <KernelTrick key={reset} />}
         </Playground>
 
-        <div style={{ marginTop: '2rem' }}>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 'var(--step--1)', color: 'var(--ink-soft)', marginBottom: '0.75rem' }}>
-            <strong style={{ color: 'var(--ink)' }}>3D view:</strong> Inner circle (orange) and outer ring (blue) are not linearly separable in 2D. Lifting each point by x²+y² maps them to a space where a flat plane separates the classes. Drag to orbit.
+        <div className="mt-8">
+          <p className="mb-3 font-sans text-[length:var(--step--1)] text-ink-soft">
+            <strong className="text-ink">3D view:</strong> Inner circle (orange) and outer ring (blue) are not linearly separable in 2D. Lifting each point by x²+y² maps them to a space where a flat plane separates the classes. Drag to orbit.
           </p>
           <KernelLift3D />
         </div>

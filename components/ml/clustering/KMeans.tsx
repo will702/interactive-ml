@@ -215,13 +215,13 @@ export default function KMeans({ progress, k: kProp, dataset: datasetProp }: Pro
                 <button
                   onClick={() => setPlayStep(s => Math.min(maxStep, s + 1))}
                   disabled={playStep >= maxStep}
-                  style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', padding: '0.2rem 0.6rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: playStep >= maxStep ? 'default' : 'pointer', opacity: playStep >= maxStep ? 0.4 : 1 }}
+                  style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', padding: '0.2rem 0.6rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: playStep >= maxStep ? 'default' : 'pointer', opacity: playStep >= maxStep ? 0.4 : 1 }}
                 >
                   Step →
                 </button>
                 <button
                   onClick={resetAll}
-                  style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', padding: '0.2rem 0.6rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
+                  style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--1)', padding: '0.2rem 0.6rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
                 >
                   Reset
                 </button>
@@ -241,6 +241,7 @@ export default function KMeans({ progress, k: kProp, dataset: datasetProp }: Pro
                     fontFamily: 'var(--font-mono)',
                     fontSize: 'var(--step--2)',
                     padding: '0.2rem 0.5rem',
+                    minHeight: '2.75rem',
                     border: '1px solid var(--rule)',
                     borderRadius: '4px',
                     cursor: 'pointer',
@@ -265,13 +266,13 @@ export default function KMeans({ progress, k: kProp, dataset: datasetProp }: Pro
               <button
                 onClick={() => setPlayStep(s => Math.min(maxStep, s + 1))}
                 disabled={playStep >= maxStep}
-                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: playStep >= maxStep ? 'default' : 'pointer', opacity: playStep >= maxStep ? 0.4 : 1 }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: playStep >= maxStep ? 'default' : 'pointer', opacity: playStep >= maxStep ? 0.4 : 1 }}
               >
                 Step →
               </button>
               <button
                 onClick={resetAll}
-                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
               >
                 Reset
               </button>
@@ -305,13 +306,13 @@ export default function KMeans({ progress, k: kProp, dataset: datasetProp }: Pro
               <button
                 onClick={() => setPlayStep(s => Math.min(maxStep, s + 1))}
                 disabled={notEnoughPoints || playStep >= maxStep}
-                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: (notEnoughPoints || playStep >= maxStep) ? 'default' : 'pointer', opacity: (notEnoughPoints || playStep >= maxStep) ? 0.4 : 1 }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: (notEnoughPoints || playStep >= maxStep) ? 'default' : 'pointer', opacity: (notEnoughPoints || playStep >= maxStep) ? 0.4 : 1 }}
               >
                 Step →
               </button>
               <button
                 onClick={() => { setPaintedPoints([]); setPlayStep(0); setStepKey(k => k + 1) }}
-                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
+                style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--step--2)', padding: '0.15rem 0.5rem', minHeight: '2.75rem', border: '1px solid var(--rule)', borderRadius: '4px', cursor: 'pointer' }}
               >
                 Clear
               </button>

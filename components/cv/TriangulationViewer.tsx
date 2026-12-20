@@ -41,12 +41,12 @@ export function TriangulationViewer() {
         <button
           onClick={handleTriangulate}
           disabled={isProcessing || !image1 || !image2}
-          className="group relative flex items-center gap-3 px-10 py-4 bg-accent hover:bg-accent/90 text-paper font-sans font-medium uppercase tracking-wider text-xs rounded transition-all shadow-sm active:scale-95 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          className="group relative flex min-h-[44px] items-center gap-3 rounded-md bg-accent px-8 py-3.5 font-sans text-sm font-medium text-accent-ink transition-opacity hover:opacity-90 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
         >
           {isProcessing ? <Loader2 className="animate-spin" size={14} /> : <Video size={14} />}
-          {isProcessing ? 'Processing Reconstruction...' : 'Initiate 3D Triangulation'}
+          {isProcessing ? 'Processing reconstruction…' : 'Run 3D triangulation'}
         </button>
-        {error && <p className="text-accent mt-6 font-sans font-medium text-xs bg-accent-soft px-6 py-3 border border-rule uppercase tracking-wider">{error}</p>}
+        {error && <p className="mt-6 rounded-md border border-rule bg-accent-soft px-6 py-3 font-sans text-xs font-medium text-accent">{error}</p>}
       </div>
 
       {points3D && cam2Pos ? (() => {
@@ -71,7 +71,7 @@ export function TriangulationViewer() {
         ];
 
         return (
-          <div className="w-full h-[600px] bg-paper-warm rounded relative overflow-hidden border border-rule shadow-sm group">
+          <div className="group relative h-[600px] w-full overflow-hidden rounded-lg border border-rule bg-paper-warm">
             <Canvas camera={{ position: camPos, fov: 50 }} gl={{ alpha: true }}>
               <ambientLight intensity={1.5} />
               <pointLight position={[10, 10, 10]} intensity={1} />
@@ -112,45 +112,43 @@ export function TriangulationViewer() {
               <OrbitControls makeDefault target={centroid as [number,number,number]} />
             </Canvas>
 
-            <div className="absolute top-8 left-8 flex flex-col gap-3 pointer-events-none">
-              <div className="flex items-center gap-3 px-4 py-2 bg-paper/80 backdrop-blur-md rounded border border-rule text-xs font-sans font-medium uppercase tracking-wider text-ink-soft shadow-sm">
-                <div className="w-1.5 h-1.5 rounded-full bg-rule" />
-                Reference Pose
+            <div className="pointer-events-none absolute left-8 top-8 flex flex-col gap-2">
+              <div className="flex items-center gap-3 rounded-md border border-rule bg-paper/80 px-4 py-2 font-sans text-[13px] font-medium text-ink-soft backdrop-blur-md">
+                <div className="h-1.5 w-1.5 rounded-full bg-ink-soft" />
+                Reference pose
               </div>
-              <div className="flex items-center gap-3 px-4 py-2 bg-paper/80 backdrop-blur-md rounded border border-rule text-xs font-sans font-medium uppercase tracking-wider text-accent shadow-sm">
-                <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-                Recovered Pose
+              <div className="flex items-center gap-3 rounded-md border border-rule bg-paper/80 px-4 py-2 font-sans text-[13px] font-medium text-accent backdrop-blur-md">
+                <div className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Recovered pose
               </div>
             </div>
 
-            <div className="absolute bottom-8 left-0 w-full flex justify-center pointer-events-none px-8 opacity-0 group-hover:opacity-100 transition-opacity">
-              <div className="bg-paper/90 backdrop-blur-2xl px-8 py-4 rounded border border-rule flex items-center gap-6 text-ink-soft shadow-sm">
+            <div className="pointer-events-none absolute bottom-8 left-0 flex w-full justify-center px-8 opacity-0 transition-opacity group-hover:opacity-100">
+              <div className="flex items-center gap-6 rounded-md border border-rule bg-paper/90 px-6 py-3 text-ink-soft backdrop-blur-xl">
                 <div className="flex items-center gap-3">
-                  <Globe size={14} className="text-ink-soft/40" />
-                  <span className="text-xs font-sans font-medium uppercase tracking-wider">{pts.length} Point Cloud Correspondences</span>
+                  <Globe size={14} className="text-ink-soft" />
+                  <span className="font-sans text-[13px] font-medium">{pts.length} correspondences</span>
                 </div>
-                <div className="w-px h-4 bg-rule" />
-                <span className="text-xs font-sans font-medium tracking-wider italic uppercase">Rotate · Zoom · Pan</span>
+                <div className="h-4 w-px bg-rule" />
+                <span className="font-sans text-[13px] font-medium">Rotate · Zoom · Pan</span>
               </div>
             </div>
 
-            <div className="absolute bottom-8 right-8 text-xs font-sans font-medium text-ink-soft uppercase tracking-wider pointer-events-none italic">
-              Fig. 4.C — Epipolar Point Reconstruction
+            <div className="caption pointer-events-none absolute bottom-8 right-8">
+              3D point reconstruction
             </div>
           </div>
         );
       })() : (
-        <div className="w-full h-[600px] bg-paper-warm rounded border border-rule flex flex-col items-center justify-center gap-8 text-ink-soft shadow-sm relative overflow-hidden">
-          <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none grayscale"
-               style={{ backgroundImage: 'url("https://www.transparenttextures.com/patterns/natural-paper.png")' }} />
-          <div className="relative z-10 flex flex-col items-center gap-6">
+        <div className="relative flex h-[600px] w-full flex-col items-center justify-center gap-6 overflow-hidden rounded-lg border border-rule bg-paper-warm text-ink-soft">
+          <div className="relative flex flex-col items-center gap-6">
             <BoxIcon size={64} strokeWidth={0.5} className="opacity-10" />
             {isProcessing && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <Loader2 className="animate-spin text-accent/20" size={32} />
               </div>
             )}
-            <p className="font-sans font-medium uppercase tracking-wider text-xs opacity-40 italic">Awaiting Stereo Epipolar Geometry</p>
+            <p className="caption">Awaiting stereo geometry</p>
           </div>
         </div>
       )}
